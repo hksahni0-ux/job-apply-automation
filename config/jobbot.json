@@ -1,0 +1,77 @@
+{
+  "_comment": "Job-bot settings. mode: 'live' submits applications; 'dry_run' fills every form and screenshots it without submitting. schedule drives 'run_daily.py tick' (GitHub Actions, every 30 min): applications_per_day is spread over the half-hour slots in which any region is in working hours, at most max_applications_per_tick per tick, and each job is only applied to while one of its own regions (from its location) is in working hours. max_applications_per_run applies to manual 'run'.",
+  "mode": "live",
+  "app_url": "https://jobbotapp.pages.dev",
+  "plan": "owner",
+  "max_applications_per_run": 15,
+  "max_per_company_per_30_days": 2,
+  "last_resort_ats": ["ashby"],
+  "max_attempts": 2,
+  "max_attempts_per_day": 30,
+  "min_fit_score": 65,
+  "min_skill_hits": 2,
+  "min_skill_hits_abroad": 5,
+  "allow_unclear_eligibility": false,
+  "max_llm_screens_per_run": 200,
+  "llm_workers": 3,
+  "headless": false,
+  "pause_between_applications_s": 20,
+  "discover_new_boards": true,
+  "discovery_search_terms": [
+    "ai engineer",
+    "software engineer",
+    "automation engineer",
+    "full stack",
+    "solutions engineer",
+    "implementation engineer",
+    "technical project manager",
+    "process engineer",
+    "ai trainer",
+    "python"
+  ],
+  "title_include_regex": "\\b(ai|ml|llm|genai|machine learning|software|full[- ]?stack|back[- ]?end|front[- ]?end|web|developer|engineer|automation|solutions?|forward[- ]deployed|implementation|integration|applied|python|typescript|javascript|node|react|php|technical (project|program) manager|project manager|process|manufacturing|quality|data (scientist|analyst)|analytics|trainer|evaluator|annotator|prompt|customer (success )?engineer|support engineer|consultant|technical account manager|account engineer|customer success|business analyst|process analyst|operations analyst|product analyst|business systems|implementation specialist|onboarding|technical program)\\b",
+  "title_exclude_regex": "\\b(staff|principal|distinguished|director|head of|vp|vice president|chief|cto|intern(ship)?|working student|werkstudent|apprentice|alternance|engineering manager|manager,? engineering|security clearance|clearance|ios|android|embedded|firmware|kernel|c\\+\\+|rust|golang|go engineer|scala|salesforce|sap|mainframe|sre|site reliability)\\b",
+  "job_types": {
+    "_comment": "Which jobs to apply for (user decision 2026-10-09: not only remote). Abroad = on-site/hybrid outside India, only when the posting offers visa sponsorship / relocation support.",
+    "remote": true,
+    "onsite_hybrid_in_india": true,
+    "onsite_hybrid_abroad_with_sponsorship": true
+  },
+  "schedule": {
+    "applications_per_day": 5,
+    "max_applications_per_tick": 1,
+    "fetch_every_hours": 3,
+    "fetch_boards_per_tick": 2000,
+    "fetch_budget_s": 120,
+    "discover_every_hours": 24,
+    "screen_per_tick": 25,
+    "working_days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "working_hours": {
+      "india": {
+        "tz": "Asia/Kolkata",
+        "start": 9,
+        "end": 18
+      },
+      "europe": {
+        "tz": "Europe/London",
+        "start": 9,
+        "end": 18
+      },
+      "americas": {
+        "tz": "America/New_York",
+        "start": 9,
+        "end": 18
+      }
+    }
+  },
+  "min_ats_score": 35,
+  "_comment_min_ats_score": "A job is only queued if the candidate's CV + portfolio + stated skills match at least this % of its weighted keywords (computed at screening, after the fit check)."
+}

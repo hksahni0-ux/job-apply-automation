@@ -1,0 +1,15 @@
+{
+  "_comment": "Job preferences, edited on the dashboard (Job preferences). They override config/jobbot.json: work modes and countries -> job_types, min_fit_score, applications_per_day. Lists left empty mean 'any'.",
+  "work_modes": ["remote", "hybrid", "onsite"],
+  "abroad": "unless_ruled_out",
+  "abroad_countries": [],
+  "employment_types": ["full-time", "contract"],
+  "seniority": ["mid", "senior", "lead"],
+  "include_keywords": [],
+  "exclude_keywords": [],
+  "exclude_companies": [],
+  "posted_within_days": 30,
+  "min_salary_usd": 0,
+  "min_fit_score": 65,
+  "applications_per_day": 5
+}

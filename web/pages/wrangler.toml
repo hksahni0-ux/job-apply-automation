@@ -1,0 +1,17 @@
+# The public address: https://jobbotapp.pages.dev (classic Cloudflare Pages).
+# It serves the React app's files and passes the API, sign-in, the Gmail
+# callback and the legal pages to the jobbot-web Worker over a service binding,
+# so all secrets, the database link and the hourly cron stay on the Worker.
+# Deploy with `npm run deploy` in web/ (builds, deploys the Worker, then this).
+name = "jobbotapp"
+pages_build_output_dir = "../.pages-dist"
+compatibility_date = "2026-09-01"
+
+[vars]
+# Cloudflare Web Analytics site token (dashboard: Analytics & Logs > Web Analytics > the site > JS snippet).
+# Empty = no analytics beacon.
+CF_BEACON_TOKEN = "20d01cf038c14a648ea1d4a86db94300"
+
+[[services]]
+binding = "API"
+service = "jobbot-web"

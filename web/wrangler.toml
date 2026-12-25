@@ -1,0 +1,76 @@
+# The customer web app: sign-in, setup (CV, preferences, answers, API keys,
+# Gmail), the dashboard, bank-transfer billing and the admin page. The bot
+# itself runs elsewhere (GitHub Actions) on the same Neon database.
+#
+# Secrets (wrangler secret put <NAME>):
+#   DATABASE_URL           Neon pooled connection string
+#   JOBBOT_MASTER_KEY      same value as the bot's: encrypts users' API keys / Gmail tokens
+#   GOOGLE_CLIENT_ID       Google OAuth "Web application" client: sign-in + Connect Gmail
+#   GOOGLE_CLIENT_SECRET
+#   RESEND_API_KEY         emails the sign-in codes
+#   NVIDIA_API_KEY         the website assistant's key (customers' dashboards use their own)
+#   GITHUB_DISPATCH_TOKEN  fine-grained GitHub token (this repo, Actions: read & write): starts the bot hourly
+name = "jobbot-web"
+main = "src/index.js"
+compatibility_date = "2026-09-01"
+compatibility_flags = ["nodejs_compat"]
+
+# The React app (web/app, built into ./dist by `npm run build`): served as files; any
+# other page path gets index.html (the app routes itself). The public address is
+# the Pages project in web/pages (jobbotapp.pages.dev), which serves the same files
+# and sends the API, sign-in, the Gmail callback and the legal pages here.
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = true
+
+[vars]
+APP_NAME = "JobBot"
+# The public address; this Worker's own workers.dev address redirects there.
+CANONICAL_URL = "https://jobbotapp.pages.dev"
+TAGLINE = "Your CV. More opportunities."
+GITHUB_REPO = "prateeksahni94-ai/job-apply-automation"
+# Sign-in codes are emailed through the Gmail API from this account's connected
+# Gmail (Settings > Email & alerts). With a domain later, set FROM_EMAIL to an
+# address on it (verified with Resend) and remove EMAIL_SENDER to use Resend.
+EMAIL_SENDER = "hksahni0@gmail.com"
+# Cloudflare Turnstile ("are you human") before a sign-in code is emailed; the secret is TURNSTILE_SECRET.
+TURNSTILE_SITE_KEY = "0x4AAAAAAFS_vuIu68Osg3ar"
+FROM_EMAIL = "onboarding@resend.dev"
+CONTACT_EMAIL = "hksahni0@gmail.com"
+# Google Search Console "HTML tag" token: proves the site is ours for Google's branding check.
+GOOGLE_SITE_VERIFICATION = "F3_aKuRzHbKtzIHfTf6k9xVY0NLYjvc1bmqi3oT5CWc"
+# Signed-in accounts allowed on /admin (comma-separated).
+ADMIN_EMAILS = "you@example.com"
+# The assistant (src/chat.js): daily message caps. Website visitors use the site's
+# NVIDIA key (secret NVIDIA_API_KEY) then Workers AI; customers use their own keys, with a
+# daily message limit per plan (config/plans.json assistant_messages_per_day).
+CHAT_DAILY_PER_VISITOR = "30"
+CHAT_DAILY_TOTAL = "600"
+
+# The assistant's fallback models (Cloudflare Workers AI).
+[ai]
+binding = "AI"
+
+# Rate limits (Cloudflare's Workers rate limiter, per network address): every API and
+# sign-in request, and a tighter one for costly or sensitive actions (sign-in codes,
+# key tests, uploads, payments, the assistant). See src/index.js.
+[[ratelimits]]
+name = "RL_API"
+namespace_id = "1001"
+simple = { limit = 120, period = 60 }
+
+[[ratelimits]]
+name = "RL_STRICT"
+namespace_id = "1002"
+simple = { limit = 12, period = 60 }
+
+# Starts the bot hourly from 03:00 to 22:00 UTC (08:30 India to 18:00 New York):
+# src/scheduler.js dispatches the GitHub Actions workflow; the bot paces itself.
+[triggers]
+crons = ["0 3-22 * * *"]
+
+# Workers Logs: requests, errors and console output, searchable in the dashboard (free tier).
+[observability]
+enabled = true

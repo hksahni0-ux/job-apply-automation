@@ -1,0 +1,137 @@
+name: job-bot
+
+# Started hourly 03:00-22:00 UTC by the web app's Cloudflare cron trigger
+# (web/src/scheduler.js) through the GitHub API, or from its Admin page ("Run
+# now"): GitHub's own cron schedule fires late or not at all on this repo, so
+# there is no `schedule:` trigger here. Pacing and per-region working hours are
+# enforced in code (config/jobbot.json "schedule").
+on:
+  workflow_dispatch:
+    inputs:
+      args:
+        description: "run_daily.py arguments, e.g. tick | run --no-apply | run --dry-run --max 2 | status"
+        default: "tick"
+
+concurrency:
+  group: job-bot
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    env:
+      PYTHONUNBUFFERED: "1"
+      # The multi-user Neon database (direct connection) and the key that encrypts
+      # users' API keys/tokens in it. Without JOBBOT_DATABASE_URL the bot uses the
+      # single-user SQLite file on the bot-state branch, as before.
+      JOBBOT_DATABASE_URL: ${{ secrets.JOBBOT_DATABASE_URL }}
+      JOBBOT_MASTER_KEY: ${{ secrets.JOBBOT_MASTER_KEY }}
+      # The web app's Google client: customers' Gmail connections are issued to it.
+      JOBBOT_GOOGLE_CLIENT_ID: ${{ secrets.JOBBOT_GOOGLE_CLIENT_ID }}
+      JOBBOT_GOOGLE_CLIENT_SECRET: ${{ secrets.JOBBOT_GOOGLE_CLIENT_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # State (database, reports, generated CVs/letters) lives on the bot-state
+      # branch as a single force-pushed commit, so history never grows.
+      - name: Restore bot state
+        id: state
+        run: |
+          if git ls-remote --exit-code --heads origin bot-state >/dev/null; then
+            git fetch -q --depth=1 origin bot-state
+            git checkout FETCH_HEAD -- output
+            git reset -q
+            echo "Restored state: $(ls -la output/jobbot.db)"
+          else
+            echo "No bot-state branch yet -- starting from the database committed in main, if any."
+          fi
+          if [ -z "$JOBBOT_DATABASE_URL" ]; then
+            test -f output/jobbot.db || { echo "::error::no output/jobbot.db to start from"; exit 1; }
+          fi
+          echo "ok=true" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -q -r requirements.txt
+
+      - name: Write API keys from secrets
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GMAIL_CLIENT_ID: ${{ secrets.GMAIL_CLIENT_ID }}
+          GMAIL_CLIENT_SECRET: ${{ secrets.GMAIL_CLIENT_SECRET }}
+          GMAIL_REFRESH_TOKEN: ${{ secrets.GMAIL_REFRESH_TOKEN }}
+        run: |
+          python - <<'EOF'
+          import json, os
+          keys = {"nvidia_api_key": "NVIDIA_API_KEY", "groq_api_key": "GROQ_API_KEY", "openrouter_api_key": "OPENROUTER_API_KEY",
+                  "gmail_client_id": "GMAIL_CLIENT_ID", "gmail_client_secret": "GMAIL_CLIENT_SECRET",
+                  "gmail_refresh_token": "GMAIL_REFRESH_TOKEN"}
+          json.dump({k: os.environ.get(v, "") for k, v in keys.items()}, open("config/api_keys.json", "w"))
+          EOF
+
+      - name: Refresh portfolio from the website
+        continue-on-error: true   # site unreachable: keep the committed copy
+        run: python scripts/sync_portfolio.py
+
+      - name: Will this run apply?
+        id: plan
+        env:
+          # the dispatch input is data, never pasted into the script: only known commands and
+          # plain characters are accepted (no ; $ ` | & quotes or redirects)
+          ARGS: ${{ github.event_name == 'workflow_dispatch' && inputs.args || 'tick' }}
+        run: |
+          if ! printf '%s' "$ARGS" | grep -Eq '^(tick|run|plan|status|mark|requeue|retry|rescreen|refilter|import-boards|reopen|export|import-cv|gmailcheck)( [A-Za-z0-9_:./@=-]+)*$'; then
+            echo "Refusing unexpected arguments: $ARGS" >&2; exit 1
+          fi
+          if [ "$ARGS" != "tick" ]; then
+            # Chrome only for commands that open application forms (run ...); mark/status/requeue don't.
+            case "$ARGS" in run*) echo "apply=true" >> "$GITHUB_OUTPUT" ;; *) echo "apply=false" >> "$GITHUB_OUTPUT" ;; esac
+          else
+            python run_daily.py plan
+          fi
+
+      - name: Install Chrome (only when applying)
+        if: steps.plan.outputs.apply == 'true'
+        run: python -m playwright install --with-deps chrome
+
+      - name: Run job bot
+        env:
+          ARGS: ${{ github.event_name == 'workflow_dispatch' && inputs.args || 'tick' }}
+        run: |
+          read -ra A <<< "$ARGS"   # already checked against the allow-list above
+          xvfb-run -a python run_daily.py "${A[@]}"
+
+      - name: Save bot state
+        if: always() && steps.state.outputs.ok == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          tmp="$(mktemp -d)"
+          mkdir -p "$tmp/output"
+          if [ -f output/jobbot.db ] && [ -z "$JOBBOT_DATABASE_URL" ]; then cp output/jobbot.db "$tmp/output/"; fi
+          for d in reports jobbot_applications; do [ -d "output/$d" ] && cp -r "output/$d" "$tmp/output/"; done
+          find "$tmp/output" -name '*.png' -delete   # screenshots go to the run's artifacts instead
+          cd "$tmp"
+          git init -q -b bot-state
+          git add -A
+          git -c user.name="job-bot" -c user.email="job-bot@users.noreply.github.com" commit -qm "state $(date -u +%FT%TZ)"
+          git push -qf "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" bot-state
+
+      - name: Upload form screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots-${{ github.run_id }}
+          path: output/jobbot_applications/**/*.png
+          if-no-files-found: ignore
+          retention-days: 14

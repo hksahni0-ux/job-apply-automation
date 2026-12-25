@@ -1,0 +1,796 @@
+{
+  "_comment": "Verified public job boards (Greenhouse/Lever/Ashby). discover.py adds more automatically when it finds remote-hiring companies on Himalayas/Remotive/RemoteOK/Jobicy whose board token resolves. Add your own as {\"ats\": \"greenhouse|lever|ashby\", \"token\": \"<board token>\"}.",
+  "boards": [
+    {
+      "ats": "greenhouse",
+      "token": "gitlab"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "canonical"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "elastic"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "mozilla"
+    },
+    {
+      "ats": "ashby",
+      "token": "posthog"
+    },
+    {
+      "ats": "ashby",
+      "token": "supabase"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "vercel"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "cloudflare"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "datadog"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "grafanalabs"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "mattermost"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "wikimedia"
+    },
+    {
+      "ats": "lever",
+      "token": "appen"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "turing"
+    },
+    {
+      "ats": "ashby",
+      "token": "andela"
+    },
+    {
+      "ats": "ashby",
+      "token": "mercor"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "scaleai"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "labelbox"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "anthropic"
+    },
+    {
+      "ats": "ashby",
+      "token": "openai"
+    },
+    {
+      "ats": "ashby",
+      "token": "cohere"
+    },
+    {
+      "ats": "ashby",
+      "token": "langchain"
+    },
+    {
+      "ats": "ashby",
+      "token": "replit"
+    },
+    {
+      "ats": "ashby",
+      "token": "n8n"
+    },
+    {
+      "ats": "ashby",
+      "token": "airbyte"
+    },
+    {
+      "ats": "ashby",
+      "token": "clickhouse"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "mongodb"
+    },
+    {
+      "ats": "ashby",
+      "token": "redis"
+    },
+    {
+      "ats": "ashby",
+      "token": "confluent"
+    },
+    {
+      "ats": "ashby",
+      "token": "temporal"
+    },
+    {
+      "ats": "ashby",
+      "token": "sentry"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "netlify"
+    },
+    {
+      "ats": "ashby",
+      "token": "docker"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "circleci"
+    },
+    {
+      "ats": "ashby",
+      "token": "deepgram"
+    },
+    {
+      "ats": "ashby",
+      "token": "elevenlabs"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "assemblyai"
+    },
+    {
+      "ats": "ashby",
+      "token": "vapi"
+    },
+    {
+      "ats": "ashby",
+      "token": "livekit"
+    },
+    {
+      "ats": "ashby",
+      "token": "pinecone"
+    },
+    {
+      "ats": "ashby",
+      "token": "weaviate"
+    },
+    {
+      "ats": "lever",
+      "token": "zilliz"
+    },
+    {
+      "ats": "ashby",
+      "token": "modal"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "togetherai"
+    },
+    {
+      "ats": "ashby",
+      "token": "baseten"
+    },
+    {
+      "ats": "lever",
+      "token": "anyscale"
+    },
+    {
+      "ats": "ashby",
+      "token": "anyscale"
+    },
+    {
+      "ats": "ashby",
+      "token": "perplexity"
+    },
+    {
+      "ats": "ashby",
+      "token": "writer"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "intercom"
+    },
+    {
+      "ats": "ashby",
+      "token": "gorgias"
+    },
+    {
+      "ats": "ashby",
+      "token": "close"
+    },
+    {
+      "ats": "lever",
+      "token": "pipedrive"
+    },
+    {
+      "ats": "ashby",
+      "token": "attio"
+    },
+    {
+      "ats": "ashby",
+      "token": "hightouch"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "workato"
+    },
+    {
+      "ats": "ashby",
+      "token": "zapier"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "airtable"
+    },
+    {
+      "ats": "ashby",
+      "token": "notion"
+    },
+    {
+      "ats": "ashby",
+      "token": "clickup"
+    },
+    {
+      "ats": "ashby",
+      "token": "linear"
+    },
+    {
+      "ats": "ashby",
+      "token": "miro"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "remote"
+    },
+    {
+      "ats": "ashby",
+      "token": "oyster"
+    },
+    {
+      "ats": "ashby",
+      "token": "velocity"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "gusto"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "invisible"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "invisibletech"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "toloka"
+    },
+    {
+      "ats": "lever",
+      "token": "toptal"
+    },
+    {
+      "ats": "ashby",
+      "token": "a-team"
+    },
+    {
+      "ats": "ashby",
+      "token": "ateam"
+    },
+    {
+      "ats": "ashby",
+      "token": "braintrust"
+    },
+    {
+      "ats": "ashby",
+      "token": "contra"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "upwork"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "stripe"
+    },
+    {
+      "ats": "ashby",
+      "token": "plaid"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "brex"
+    },
+    {
+      "ats": "ashby",
+      "token": "ramp"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "mercury"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "wise"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "monzo"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "sumup"
+    },
+    {
+      "ats": "ashby",
+      "token": "paddle"
+    },
+    {
+      "ats": "ashby",
+      "token": "buffer"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "ghost"
+    },
+    {
+      "ats": "ashby",
+      "token": "ghost"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "hackerrank"
+    },
+    {
+      "ats": "lever",
+      "token": "coderpad"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "postscript"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "klaviyo"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "twilio"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "vonage"
+    },
+    {
+      "ats": "ashby",
+      "token": "crisp"
+    },
+    {
+      "ats": "ashby",
+      "token": "helpscout"
+    },
+    {
+      "ats": "ashby",
+      "token": "kustomer"
+    },
+    {
+      "ats": "ashby",
+      "token": "decagon"
+    },
+    {
+      "ats": "ashby",
+      "token": "sierra"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "parloa"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "cresta"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "observeai"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "vonage"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "dialpad"
+    },
+    {
+      "ats": "lever",
+      "token": "aircall"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "five9"
+    },
+    {
+      "ats": "lever",
+      "token": "outreach"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "salesloft"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "apolloio"
+    },
+    {
+      "ats": "ashby",
+      "token": "lemlist"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "zoominfo"
+    },
+    {
+      "ats": "ashby",
+      "token": "unstructured"
+    },
+    {
+      "ats": "ashby",
+      "token": "llamaindex"
+    },
+    {
+      "ats": "ashby",
+      "token": "nomic"
+    },
+    {
+      "ats": "ashby",
+      "token": "ollama"
+    },
+    {
+      "ats": "ashby",
+      "token": "cerebras"
+    },
+    {
+      "ats": "ashby",
+      "token": "lambda"
+    },
+    {
+      "ats": "ashby",
+      "token": "runpod"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "vast"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "coreweave"
+    },
+    {
+      "ats": "ashby",
+      "token": "midjourney"
+    },
+    {
+      "ats": "ashby",
+      "token": "runway"
+    },
+    {
+      "ats": "ashby",
+      "token": "pika"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "heygen"
+    },
+    {
+      "ats": "ashby",
+      "token": "synthesia"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "descope"
+    },
+    {
+      "ats": "ashby",
+      "token": "clerk"
+    },
+    {
+      "ats": "ashby",
+      "token": "workos"
+    },
+    {
+      "ats": "lever",
+      "token": "neon"
+    },
+    {
+      "ats": "ashby",
+      "token": "neon"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "planetscale"
+    },
+    {
+      "ats": "ashby",
+      "token": "railway"
+    },
+    {
+      "ats": "ashby",
+      "token": "render"
+    },
+    {
+      "ats": "lever",
+      "token": "fly"
+    },
+    {
+      "ats": "ashby",
+      "token": "surge-ai"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "handshake"
+    },
+    {
+      "ats": "ashby",
+      "token": "atlys"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "tulip"
+    },
+    {
+      "ats": "lever",
+      "token": "brightmachines"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "formlabs"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "fictiv"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "xometry"
+    },
+    {
+      "ats": "lever",
+      "token": "protolabs"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "markforged"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "carbon"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "augury"
+    },
+    {
+      "ats": "lever",
+      "token": "shieldai"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "pathrobotics"
+    },
+    {
+      "ats": "lever",
+      "token": "veo"
+    },
+    {
+      "ats": "ashby",
+      "token": "standardbots"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "formic"
+    },
+    {
+      "ats": "lever",
+      "token": "dexterity"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "cognite"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "physicsx"
+    },
+    {
+      "ats": "ashby",
+      "token": "backflip"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "celonis"
+    },
+    {
+      "ats": "ashby",
+      "token": "uipath"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "make"
+    },
+    {
+      "ats": "lever",
+      "token": "people-ai"
+    },
+    {
+      "ats": "ashby",
+      "token": "gainsight"
+    },
+    {
+      "ats": "ashby",
+      "token": "vitally"
+    },
+    {
+      "ats": "ashby",
+      "token": "planhat"
+    },
+    {
+      "ats": "lever",
+      "token": "zeta"
+    },
+    {
+      "ats": "lever",
+      "token": "cred"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "groww"
+    },
+    {
+      "ats": "lever",
+      "token": "meesho"
+    },
+    {
+      "ats": "lever",
+      "token": "paytm"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "inmobi"
+    },
+    {
+      "ats": "lever",
+      "token": "mindtickle"
+    },
+    {
+      "ats": "ashby",
+      "token": "gamma"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "speechmatics"
+    },
+    {
+      "ats": "ashby",
+      "token": "rev"
+    },
+    {
+      "ats": "ashby",
+      "token": "bubble"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "webflow"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "smartsheet"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "asana"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "calendly"
+    },
+    {
+      "ats": "greenhouse",
+      "token": "typeform"
+    },
+    {
+      "ats": "ashby",
+      "token": "chilipiper"
+    },
+    {
+      "ats": "recruitee",
+      "token": "attendi",
+      "company": "attendi"
+    },
+    {
+      "ats": "recruitee",
+      "token": "exeon",
+      "company": "exeon"
+    },
+    {
+      "ats": "recruitee",
+      "token": "channable",
+      "company": "channable"
+    },
+    {
+      "ats": "recruitee",
+      "token": "effectory",
+      "company": "effectory"
+    },
+    {
+      "ats": "recruitee",
+      "token": "deephealth",
+      "company": "deephealth"
+    },
+    {
+      "ats": "recruitee",
+      "token": "arsipa",
+      "company": "arsipa"
+    },
+    {
+      "ats": "recruitee",
+      "token": "bsisoftware",
+      "company": "bsisoftware"
+    },
+    {
+      "ats": "breezy",
+      "token": "caribou",
+      "company": "caribou"
+    },
+    {
+      "ats": "breezy",
+      "token": "valkyrie-aero",
+      "company": "valkyrie-aero"
+    },
+    {
+      "ats": "breezy",
+      "token": "fleetster",
+      "company": "fleetster"
+    },
+    {
+      "ats": "breezy",
+      "token": "foundationhealth",
+      "company": "foundationhealth"
+    },
+    {
+      "ats": "personio",
+      "token": "ottonova",
+      "company": "ottonova"
+    },
+    {
+      "ats": "personio",
+      "token": "1komma5grad",
+      "company": "1komma5grad"
+    },
+    {
+      "ats": "pinpoint",
+      "token": "mambu",
+      "company": "mambu"
+    },
+    {
+      "ats": "pinpoint",
+      "token": "workwithus",
+      "company": "workwithus"
+    },
+    {
+      "ats": "jobylon",
+      "token": "all"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+requests
+feedparser
+playwright
+fpdf2
+json_repair
+python-docx
+psycopg[binary]
+cryptography
+pypdf

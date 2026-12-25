@@ -1,0 +1,56 @@
+{
+  "voice": "en-US-AndrewMultilingualNeural",
+  "rate": "+4%",
+  "gap": 0.45,
+  "tail": 2.5,
+  "scenes": [
+    {
+      "id": "hook",
+      "text": "Job hunting is a full-time job. JobBot does the busywork for you."
+    },
+    {
+      "id": "pain",
+      "text": "Every application means rewriting your CV, writing another cover letter, and answering the same questions, again and again. Fifty applications, two replies."
+    },
+    {
+      "id": "turn",
+      "text": "So set JobBot up once, and it applies for you. Here's how."
+    },
+    {
+      "id": "setup",
+      "text": "Upload your CV, and it learns your experience. Then choose the jobs you want: remote or hybrid, the countries, the job titles. About ten minutes, once."
+    },
+    {
+      "id": "tailor",
+      "text": "For every job that fits, it rewrites your CV in that job's own words, using only skills you really have. The keyword match jumps from forty-eight to seventy-nine percent. Then it writes a cover letter for that company."
+    },
+    {
+      "id": "apply",
+      "text": "It fills in the form on the employer's own site, enters the security code from your Gmail, and submits."
+    },
+    {
+      "id": "dash",
+      "text": "Every application lands on your dashboard, with its keyword match, and the exact CV and cover letter that were sent."
+    },
+    {
+      "id": "skills",
+      "text": "On Pro, it even shows which skills employers keep asking for."
+    },
+    {
+      "id": "trust",
+      "text": "And it never makes things up. Skills you don't have stay off your CV, and if a form asks something only you know, it asks you, once."
+    },
+    {
+      "id": "trial",
+      "text": "Try it free at JobBotApp dot pages dot dev. Ten applications, no card needed."
+    },
+    {
+      "id": "demo",
+      "text": "Or book a live demo: just email, or book a call."
+    },
+    {
+      "id": "creator",
+      "text": "Designed and built by Prateek Sahni. Scan the QR code now to visit his website, and explore more of his work."
+    }
+  ]
+}

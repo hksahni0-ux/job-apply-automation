@@ -1,0 +1,125 @@
+{
+  "_comment": "Subscription plans. A plan caps SUBMITTED applications (outcome 'applied') per day and per calendar month (UTC); the trial instead allows applications_total in all, within 'days' of signing up (5 sent automatically), plus up to features.apply_yourself (5) prepared for the user to send themselves: 10 in all. quarterly = one upfront payment for 3 months (about 15% off monthly), never instalments. 'features' gates the extras per plan (null = no limit; the company / country / job-title limits are the same on every plan, a safety cap rather than a selling point); the bot (jobbot/plans.py) and the web app (web/src/app.js features()) both read them, and the pricing pages list them. Prices are in US dollars; the web app shows an estimate in the visitor's currency and asks for the transfer in euros (the Irish AIB account) at the day's ECB rate. Customers bring their own NVIDIA API key, so AI calls cost us nothing.",
+  "currency": "USD",
+  "plans": {
+    "trial": {
+      "name": "Free trial",
+      "price_monthly": 0,
+      "price_quarterly": null,
+      "applications_per_month": 5,
+      "applications_per_day": 3,
+      "days": 3,
+      "applications_total": 5,
+      "features": {
+        "assistant_messages_per_day": 20,
+        "reply_tracking": null,
+        "alerts": true,
+        "weekly_summary": false,
+        "export": true,
+        "skills_report": true,
+        "only_companies": 20,
+        "countries": 10,
+        "job_titles": 15,
+        "priority": false,
+        "apply_yourself": 5
+      }
+    },
+    "starter": {
+      "name": "Starter",
+      "price_monthly": 19,
+      "price_quarterly": 48,
+      "applications_per_month": 60,
+      "applications_per_day": 3,
+      "features": {
+        "assistant_messages_per_day": 20,
+        "reply_tracking": 0,
+        "alerts": false,
+        "weekly_summary": false,
+        "export": false,
+        "skills_report": false,
+        "only_companies": 20,
+        "countries": 10,
+        "job_titles": 15,
+        "priority": false,
+        "apply_yourself": 30
+      }
+    },
+    "pro": {
+      "name": "Pro",
+      "price_monthly": 39,
+      "price_quarterly": 99,
+      "applications_per_month": 150,
+      "applications_per_day": 6,
+      "features": {
+        "assistant_messages_per_day": 60,
+        "reply_tracking": 50,
+        "alerts": true,
+        "weekly_summary": true,
+        "export": true,
+        "skills_report": true,
+        "only_companies": 20,
+        "countries": 10,
+        "job_titles": 15,
+        "priority": false,
+        "apply_yourself": 75
+      }
+    },
+    "max": {
+      "name": "Max",
+      "price_monthly": 69,
+      "price_quarterly": 175,
+      "applications_per_month": 250,
+      "applications_per_day": 10,
+      "features": {
+        "assistant_messages_per_day": 150,
+        "reply_tracking": null,
+        "alerts": true,
+        "weekly_summary": true,
+        "export": true,
+        "skills_report": true,
+        "only_companies": 20,
+        "countries": 10,
+        "job_titles": 15,
+        "priority": true,
+        "setup_call": true,
+        "apply_yourself": 150
+      }
+    },
+    "owner": {
+      "name": "Owner",
+      "price_monthly": 0,
+      "price_quarterly": null,
+      "applications_per_month": 300,
+      "applications_per_day": 10,
+      "features": {
+        "assistant_messages_per_day": null,
+        "reply_tracking": null,
+        "alerts": true,
+        "weekly_summary": true,
+        "export": true,
+        "skills_report": true,
+        "only_companies": null,
+        "countries": null,
+        "job_titles": null,
+        "priority": true,
+        "apply_yourself": null
+      }
+    }
+  },
+  "included_in_every_plan": [
+    "A CV and cover letter tailored to every job, written for applicant-tracking (ATS) keyword searches",
+    "A keyword-match score on every CV, before and after tailoring, and the CV and letter that were sent",
+    "Answers taken from your CV and your saved answers, never made up",
+    "Applies on employers' own career sites, in every field and country",
+    "Security codes that job sites email you are read from your Gmail and entered for you",
+    "Choose up to 20 companies, 10 countries and 15 job titles, or leave them open",
+    "A dashboard with every application, its CV, cover letter and status",
+    "Pause or resume any time; nothing renews automatically"
+  ],
+  "cost_model": {
+    "model": "claude-sonnet-5-5",
+    "input_per_million": 2.0,
+    "output_per_million": 10.0
+  },
+  "ai_key": "Bring your own NVIDIA API key (build.nvidia.com), pasted in the app's settings."
+}

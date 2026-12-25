@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>JobBot Promo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@600;700;800;900&family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=JetBrains+Mono:wght@400;600&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* 1920x1080 JobBot customer promo, driven by render(t) from the voice timings
+     (build/timing.json -> window.TIMING). The app scenes are the real web app
+     (web/dist) served by serve.py with sample data from demo_api.py. See BRIEF.md. */
+  :root { --ink: #0f1115; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--ink); }
+  body { font-family: Inter, system-ui, sans-serif; color: #1f2328; -webkit-font-smoothing: antialiased; }
+  .scene { position: absolute; inset: 0; display: none; overflow: hidden; background: #e8eaee; }
+  .cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+  .desk { position: absolute; inset: 0; background: linear-gradient(160deg, #d9dee6, #c9d1dc); }
+
+  /* cursor */
+  .cursor { position: absolute; left: 0; top: 0; width: 34px; height: 34px; z-index: 40; pointer-events: none; filter: drop-shadow(0 2px 3px rgba(0,0,0,.35)); }
+  .ripple { position: absolute; width: 50px; height: 50px; margin: -25px 0 0 -25px; border-radius: 50%; border: 3px solid rgba(26,115,232,.8); opacity: 0; z-index: 39; pointer-events: none; }
+
+  /* browser chrome (macOS Chrome-like, neutral) */
+  .browser { position: absolute; inset: 0; background: #fff; display: flex; flex-direction: column; }
+  .chrome { flex: none; background: #dee1e6; }
+  .tabs { height: 46px; display: flex; align-items: flex-end; padding-left: 96px; position: relative; }
+  .lights { position: absolute; left: 22px; top: 17px; display: flex; gap: 9px; } .lights i { width: 13px; height: 13px; border-radius: 50%; display: block; }
+  .tab { height: 38px; min-width: 260px; padding: 0 18px; display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 10px 10px 0 0; font: 500 15px/1 Inter; color: #3c4043; }
+  .tab .fav { width: 16px; height: 16px; border-radius: 4px; }
+  .bar { height: 46px; background: #fff; display: flex; align-items: center; gap: 14px; padding: 0 16px; border-bottom: 1px solid #dadce0; }
+  .bar .nav { color: #5f6368; font: 500 20px/1 Inter; letter-spacing: 8px; }
+  .url { flex: 1; height: 32px; border-radius: 16px; background: #f1f3f4; display: flex; align-items: center; padding: 0 16px; font: 400 15px/1 Inter; color: #202124; gap: 8px; }
+  .url .lock { color: #5f6368; font-size: 13px; }
+  .url .host { color: #202124; } .url .path { color: #5f6368; }
+  .infobar { height: 38px; background: #f8f9fa; border-bottom: 1px solid #dadce0; display: flex; align-items: center; padding: 0 18px; font: 400 15px/1 Inter; color: #3c4043; gap: 10px; }
+  .page { flex: 1; position: relative; overflow: hidden; background: #fff; }
+
+  /* captions: plain, the way a person would subtitle a screen recording */
+  #cap { position: absolute; left: 0; right: 0; bottom: 44px; display: flex; justify-content: center; z-index: 50; pointer-events: none; }
+  /* No box: ink text with a paper-coloured edge reads on light screens and the dark terminal alike. */
+  #cap #capline { max-width: 1500px; color: #141414; font: 800 46px/1.3 "Inter Tight", Inter, sans-serif; text-align: center; letter-spacing: -.01em;
+                  -webkit-text-stroke: 11px #f3efe6; paint-order: stroke fill; filter: drop-shadow(0 0 16px rgba(243,239,230,.95)) drop-shadow(0 0 6px rgba(243,239,230,.9)); }
+  #cap .w { padding: 0 4px; } #cap .w.on { background: #ffd84d; -webkit-text-stroke: 0; box-shadow: 0 0 0 4px #f3efe6; }
+  /* 4 tailor */
+  .win { position: absolute; background: #fff; border-radius: 12px; box-shadow: 0 30px 80px rgba(20,30,50,.28); overflow: hidden; display: flex; flex-direction: column; }
+  .win .tb { height: 44px; flex: none; background: #f3f4f6; border-bottom: 1px solid #e3e5e8; display: flex; align-items: center; padding: 0 18px; gap: 14px; font: 500 16px/1 Inter; color: #3c4043; }
+  .win .tb .lights { position: static; }
+  .jd { padding: 50px 70px; font: 400 23px/1.6 Inter; color: #24292f; }
+  .jd .co { font: 700 20px/1 Inter; color: #0b5cad; letter-spacing: .02em; }
+  .jd h1 { font: 700 40px/1.15 Inter; margin: 14px 0 6px; color: #111; } .jd .meta { color: #57606a; font-size: 19px; }
+  .jd h3 { font: 700 23px/1 Inter; margin: 28px 0 10px; }
+  .jd ul { padding-left: 26px; } .jd li { margin: 4px 0; }
+  .kw { border-radius: 4px; padding: 0 2px; transition: none; }
+  .doc { flex: 1; background: #f1f3f4; position: relative; overflow: hidden; }
+  .sheetpage { position: absolute; left: 50%; top: 26px; width: 780px; margin-left: -390px; min-height: 980px; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.2); padding: 50px 60px; font: 400 17px/1.45 "Calibri", Inter, sans-serif; color: #222; }
+  .cv-name { font: 700 34px/1 Inter; letter-spacing: .01em; color: #1d2b4f; } .cv-head { font: 500 18px/1.3 Inter; color: #48506a; margin-top: 8px; }
+  .cv-contact { font: 400 14px/1.3 Inter; color: #6b7280; margin-top: 6px; }
+  .cv-h { font: 700 15px/1 Inter; letter-spacing: .12em; color: #1d2b4f; border-bottom: 1.5px solid #1d2b4f; padding-bottom: 5px; margin: 20px 0 9px; }
+  .cv-p { font: 400 16px/1.5 Inter; } .cv-li { font: 400 16px/1.5 Inter; padding-left: 18px; position: relative; margin: 3px 0; } .cv-li::before { content: "•"; position: absolute; left: 4px; }
+  .cv-role { display: flex; justify-content: space-between; font: 700 16px/1.4 Inter; margin-top: 4px; } .cv-role span { font-weight: 400; color: #555; }
+  .ins { background: #c9f2d4; border-radius: 3px; }
+  .ats { position: absolute; right: 18px; top: 7px; font: 600 15px/1 Inter; color: #1a7f37; background: #dafbe1; border: 1px solid #a6e3b5; border-radius: 8px; padding: 7px 12px; }
+  .letter { font: 400 19px/1.65 Inter; white-space: pre-wrap; }
+
+  /* 5 apply form */
+  .form-page { position: absolute; left: 0; right: 0; top: 0; padding: 40px 0 200px; }
+  .form-wrap { width: 1100px; margin: 0 auto; }
+  .fhead .co { font: 700 22px/1 Inter; color: #0b5cad; } .fhead h1 { font: 700 44px/1.15 Inter; margin: 10px 0 6px; } .fhead .meta { color: #57606a; font: 400 20px/1 Inter; }
+  .fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 30px; margin-top: 34px; }
+  .f label { display: block; font: 600 19px/1.3 Inter; color: #24292f; margin-bottom: 8px; } .f label i { color: #cf222e; font-style: normal; }
+  .f .in { min-height: 54px; border: 1.5px solid #c9ced6; border-radius: 8px; padding: 13px 16px; font: 400 21px/1.35 Inter; color: #111; background: #fff; }
+  .f .in.focus { border-color: #1a73e8; box-shadow: 0 0 0 3px rgba(26,115,232,.2); }
+  .f.full { grid-column: 1 / -1; }
+  .filechip { display: inline-flex; align-items: center; gap: 10px; font: 500 18px/1 Inter; color: #24292f; background: #eef1f5; border-radius: 6px; padding: 8px 12px; }
+  .filechip .w { width: 22px; height: 26px; border-radius: 4px; background: #2b579a; color: #fff; display: grid; place-items: center; font: 800 13px/1 Inter; }
+  .codebox { display: flex; gap: 10px; } .codebox span { width: 58px; height: 66px; border: 1.5px solid #c9ced6; border-radius: 8px; display: grid; place-items: center; font: 600 30px/1 "Roboto Mono", monospace; }
+  .submit { margin-top: 34px; display: inline-block; background: #1a73e8; color: #fff; font: 600 22px/1 Inter; padding: 18px 34px; border-radius: 8px; }
+  .notif { position: absolute; right: 22px; top: 22px; width: 520px; background: rgba(246,246,248,.97); border-radius: 18px; box-shadow: 0 20px 50px rgba(0,0,0,.25); padding: 16px 18px; display: grid; grid-template-columns: 44px 1fr; gap: 14px; z-index: 30; }
+  .notif .ic { width: 44px; height: 44px; border-radius: 10px; background: linear-gradient(#4aa3ff, #1a73e8); display: grid; place-items: center; }
+  .notif b { font: 600 17px/1.3 Inter; display: block; } .notif small { font: 400 16px/1.35 Inter; color: #3c4043; display: block; } .notif .app { font: 500 13px/1 Inter; color: #6b7280; margin-bottom: 5px; display: flex; justify-content: space-between; }
+  .thanks { position: absolute; inset: 0; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
+  .thanks h2 { font: 700 46px/1.2 Inter; } .thanks p { font: 400 24px/1.4 Inter; color: #57606a; }
+  /* 10-11 outro: the CompanyLens UK layout, in the paper & ink style */
+  .ol { background: var(--paper) !important; color: var(--ink) !important; }
+  .ol .o-icon { background: var(--ink); border-color: var(--ink); border-radius: 30px; box-shadow: 8px 8px 0 var(--pen); }
+  .ol .o-name span { color: var(--ink); font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; letter-spacing: -1px; }
+  .ol .o-tag, .ol .o-pills .or { color: #3a3a3a; }
+  .ol .o-btn { color: #fff; border: 3px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); }
+  .ol .o-pill { background: #fff; border: 2.5px solid var(--ink); color: var(--ink); box-shadow: 5px 5px 0 var(--ink); }
+  .ol .o-fine { color: rgba(20,20,20,.5); }
+  .ol .o2-tag { color: var(--pen); font-family: "JetBrains Mono"; font-weight: 600; }
+  .ol .o2-ring { background: var(--ink) !important; box-shadow: 12px 12px 0 var(--mark); }
+  .ol .o2-name span, .ol .o2-quote { color: #666; } .ol .o2-role { color: var(--pen); } .ol .o2-blurb { color: #3a3a3a; }
+  .ol .o2-qr { background: #fff; border: 3px solid var(--ink); box-shadow: 10px 10px 0 var(--ink); } .ol .o2-qr .k { color: var(--pen); }
+  .ol .o2-qr .im { border: 2px solid var(--ink); }
+  .ol .o2-ct { background: #fff; border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); } .ol .o2-ct small { color: #555; }
+
+  .ol { position: absolute; inset: 0; background-color: #0b1a33; color: #fff; font-family: Inter, sans-serif; }
+  .o1 { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding-bottom: 60px; }
+  .o-icon { width: 150px; height: 150px; border-radius: 34px; background: #1d3a66; border: 4px solid #fff; display: grid; place-items: center; }
+  .o-name { font: 800 86px/1 Inter; letter-spacing: -3px; } .o-name span { color: #f7b233; }
+  .o-tag { font: 500 34px/1 Inter; color: rgba(255,255,255,.85); }
+  .o-btn { margin-top: 22px; padding: 20px 52px; border-radius: 999px; background: #1c7a3c; font: 800 40px/1 Inter; box-shadow: 0 16px 40px rgba(28,122,60,.45); }
+  .o-pills { display: flex; gap: 16px; align-items: center; } .o-pills .or { color: rgba(255,255,255,.55); font: 600 24px/1 Inter; }
+  .o-pill { display: flex; align-items: center; gap: 12px; padding: 13px 26px 13px 20px; border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.24); font: 600 28px/1 Inter; }
+  .o-fine { position: absolute; bottom: 12px; width: 100%; text-align: center; color: rgba(255,255,255,.45); font: 400 16px/1 Inter; }
+  .o2-tag { position: absolute; top: 70px; width: 100%; text-align: center; color: #b49cff; font: 800 24px/1 Inter; letter-spacing: 4px; }
+  .o2-left { position: absolute; left: 150px; top: 175px; width: 760px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .o2-ring { width: 330px; height: 330px; border-radius: 50%; padding: 7px; box-shadow: 0 30px 80px rgba(0,0,0,.55); } .o2-ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+  .o2-name { margin-top: 34px; font: 800 66px/1 Inter; letter-spacing: -2px; } .o2-name span { color: rgba(255,255,255,.55); font: 600 36px/1 Inter; letter-spacing: 0; }
+  .o2-role { margin-top: 6px; color: #b49cff; font: 700 30px/1.3 Inter; }
+  .o2-blurb { margin-top: 18px; color: rgba(255,255,255,.78); font: 500 24px/1.45 Inter; max-width: 680px; }
+  .o2-quote { margin-top: 18px; color: rgba(255,255,255,.6); font: italic 500 24px/1.3 Inter; }
+  .o2-right { position: absolute; left: 980px; top: 168px; width: 800px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+  .o2-qr { width: 420px; padding: 20px 26px 22px; border-radius: 26px; background: rgba(255,255,255,.08); border: 2px solid #b49cff; box-shadow: 0 30px 80px rgba(0,0,0,.35); display: flex; flex-direction: column; align-items: center; }
+  .o2-qr .k { color: #b49cff; font: 800 18px/1 Inter; letter-spacing: 4px; }
+  .o2-qr .im { margin-top: 14px; padding: 12px; border-radius: 18px; background: #fff; } .o2-qr .im img { width: 250px; height: 250px; display: block; }
+  #ol-creator .o2-right { top: 120px; gap: 18px; } #ol-creator .o2-qr .im img { width: 190px; height: 190px; } #ol-creator .o2-qr .u { font-size: 28px; margin-top: 12px; }
+  .o2-ct.app { grid-column: 1 / -1; background: var(--mark) !important; }
+  .ol .o-icon:has(img) { background: #fff; padding: 12px; }
+  .o2-qr .u { margin-top: 16px; font: 800 32px/1 Inter; letter-spacing: -.5px; }
+  .o2-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; width: 780px; }
+  .o2-ct { display: flex; align-items: center; gap: 16px; padding: 14px 18px; border-radius: 18px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); min-width: 0; }
+  .o2-ct .i { width: 60px; height: 60px; flex: none; border-radius: 16px; display: grid; place-items: center; color: #fff; } .o2-ct .i svg { width: 30px; height: 30px; }
+  .o2-ct b { display: block; font: 800 24px/1.2 Inter; } .o2-ct small { display: block; color: rgba(255,255,255,.75); font: 500 19px/1.2 Inter; white-space: nowrap; }
+  [data-in] { opacity: 0; }
+
+  /* Editorial layer, "paper & marker": warm paper, black ink, highlighter yellow,
+     red pen. Flat colours and hard shadows, no gradients or glows; annotations
+     are drawn onto the real screens the way an editor marks up a recording. */
+  :root { --paper: #f3efe6; --ink: #141414; --mark: #ffd84d; --pen: #e5432a; --leaf: #1f7a4d; }
+  .H { font-family: "Inter Tight", Inter, sans-serif; font-weight: 800; letter-spacing: -.035em; line-height: .98; }
+  .em { font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; letter-spacing: -.01em; }
+  .mono { font-family: "JetBrains Mono", monospace; }
+  .penlayer { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; pointer-events: none; z-index: 35; }
+  .penlayer path { fill: none; stroke: var(--pen); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+  .note { position: absolute; z-index: 36; background: var(--mark); color: var(--ink); border: 2.5px solid var(--ink); box-shadow: 7px 7px 0 var(--ink); padding: 18px 24px; font: 700 30px/1.2 "Inter Tight", Inter, sans-serif; --r: -2deg; transform: rotate(var(--r)); white-space: nowrap; }
+  .note .k { font: 600 17px/1 "JetBrains Mono"; letter-spacing: .08em; text-transform: uppercase; opacity: .75; margin-bottom: 8px; }
+  .note .big { font: 900 96px/1 "Inter Tight"; letter-spacing: -.04em; }
+  .note .big .em { font-size: 104px; }
+  .paper { position: absolute; inset: 0; background: var(--paper); color: var(--ink); }
+  .paper::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .35; background-image: radial-gradient(rgba(20,20,20,.07) 1px, transparent 1px); background-size: 6px 6px; }
+  .hook h1 { position: absolute; left: 110px; top: 190px; width: 820px; font-size: 118px; z-index: 2; }
+  .hook .kick { position: absolute; left: 112px; top: 118px; font: 600 22px/1 "JetBrains Mono"; letter-spacing: .12em; z-index: 2; }
+  .hook .kick b { background: var(--ink); color: var(--paper); padding: 6px 10px; margin-right: 10px; }
+  .hook .sub { position: absolute; left: 112px; top: 720px; width: 760px; font: 500 32px/1.35 Inter; color: #3a3a3a; z-index: 2; }
+  .shot { position: absolute; left: 960px; top: 150px; width: 900px; height: 506px; border: 3px solid var(--ink); box-shadow: 14px 14px 0 var(--ink); overflow: hidden; transform: rotate(2deg); background: #fff; z-index: 2; }
+  .shot iframe { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; border: 0; transform: scale(.703); transform-origin: 0 0; }
+  .shot .penlayer { width: 900px; height: 506px; }
+  .byline { position: absolute; left: 112px; bottom: 110px; display: flex; align-items: center; gap: 18px; z-index: 2; }
+  .byline img { width: 104px; height: 104px; border-radius: 50%; border: 3px solid var(--ink); object-fit: cover; }
+  .byline b { display: block; font: 700 30px/1.1 "Inter Tight"; } .byline span { font: 500 22px/1.2 Inter; color: #555; }
+  .hl { background: linear-gradient(transparent 58%, var(--mark) 58%, var(--mark) 92%, transparent 92%); padding: 0 .06em; }
+  .wipecard { position: absolute; inset: 0; z-index: 30; background: var(--paper); color: var(--ink); display: flex; flex-direction: column; justify-content: center; padding-left: 150px; border-left: 26px solid var(--ink); }
+  .wipecard .no { font: 600 30px/1 "JetBrains Mono"; letter-spacing: .1em; color: var(--pen); }
+  .wipecard .tt { font-size: 168px; margin-top: 22px; }
+  .slam { position: absolute; inset: 0; z-index: 30; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding-left: 160px; }
+  .stampx { position: absolute; z-index: 36; font: 900 104px/1 "Inter Tight"; color: var(--pen); border: 9px solid var(--pen); padding: 12px 34px; letter-spacing: .04em; --r: -9deg; transform: rotate(var(--r)); mix-blend-mode: multiply; }
+  .panel { position: absolute; z-index: 36; background: var(--paper); color: var(--ink); border: 3px solid var(--ink); box-shadow: 12px 12px 0 var(--ink); padding: 54px 60px 20px; }
+  .chk { display: grid; grid-template-columns: 76px 1fr; gap: 26px; align-items: center; margin-bottom: 40px; }
+  .chk .bx { width: 76px; height: 76px; border: 4px solid var(--ink); position: relative; }
+  .chk .bx svg { position: absolute; left: -6px; top: -14px; width: 96px; height: 96px; overflow: visible; }
+  .chk .bx path { fill: none; stroke: var(--pen); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+  .chk .t { font-size: 64px; }
+  /* ---- JobBot customer promo: new pieces on top of the walkthrough's styles ---- */
+  .appframe { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; border: 0; transform: scale(1.5); transform-origin: 0 0; background: #f7f8fb; }
+  .pain-card { position: absolute; width: 640px; background: #fff; border: 3px solid var(--ink); box-shadow: 10px 10px 0 var(--ink); padding: 26px 30px; z-index: 2; }
+  .pain-card .co { font: 600 17px/1 "JetBrains Mono"; letter-spacing: .08em; color: var(--pen); }
+  .pain-card h3 { font: 800 34px/1.1 "Inter Tight"; margin: 10px 0 18px; letter-spacing: -.02em; }
+  .pain-card .q { font: 600 19px/1.3 Inter; color: #333; margin: 12px 0 6px; }
+  .pain-card .box { height: 40px; border: 2px solid #c9c4b8; border-radius: 6px; }
+  .pain-card .file { display: inline-flex; gap: 10px; align-items: center; font: 600 19px/1 Inter; background: #f3efe6; border: 2px solid var(--ink); padding: 8px 12px; }
+  .counter { position: absolute; left: 1120px; top: 250px; z-index: 3; }
+  .counter .k { font: 600 24px/1 "JetBrains Mono"; letter-spacing: .1em; color: #555; }
+  .counter .n { font: 900 300px/1 "Inter Tight"; letter-spacing: -.05em; }
+  .tr-name { font: 800 86px/1 "Inter Tight"; letter-spacing: -3px; }
+  .tr-url { display: inline-flex; align-items: center; gap: 14px; padding: 18px 34px; background: #fff; border: 3px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); font: 800 44px/1 "Inter Tight"; letter-spacing: -.5px; }
+  .tr-facts { display: flex; gap: 14px; }
+  .tr-facts span { font: 600 24px/1 "JetBrains Mono"; letter-spacing: .04em; background: var(--mark); border: 2.5px solid var(--ink); padding: 10px 16px; }
+</style>
+</head>
+<body>
+
+<!-- 0 HOOK: complete from frame 0, so it is also the thumbnail -->
+<section class="scene" data-scene="hook"><div class="cam" id="cam-hook">
+  <div class="paper hook">
+    <div class="kick"><b>JOBBOT</b>your job search, on autopilot</div>
+    <h1 class="H">Job hunting is a full-time job. <span class="em hl">Let JobBot do it.</span></h1>
+    <div class="sub">It finds jobs that fit, tailors your CV, writes the cover letter and applies on employers’ own sites.</div>
+    <div class="shot"><iframe class="appmini" src="/app" tabindex="-1" id="hookFrame"></iframe><svg class="penlayer" viewBox="0 0 900 506"><path id="pen-hook"/></svg><svg class="cursor" id="cur-hook" viewBox="0 0 24 24" style="width:24px;height:24px;opacity:0"><path d="M4 2l15 11.2-6.3.9 3.7 7.3-3 1.5-3.7-7.4L4 19.6z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg><div class="ripple" id="rip-hook" style="width:30px;height:30px;margin:-15px 0 0 -15px"></div></div>
+    <div class="note" style="left:1010px;top:690px;--r:-3deg"><div class="k">this month</div><div class="big">112 <span class="em">sent</span></div><div style="font-size:26px;margin-top:6px">tailored applications</div></div>
+    <div class="byline"><img src="assets/prateek.jpg" alt=""><div><b>Prateek Sahni</b><span>built JobBot · here’s how it works ↓</span></div></div>
+  </div>
+</div></section>
+
+<!-- 1 PAIN -->
+<section class="scene" data-scene="pain"><div class="cam" id="cam-pain">
+  <div class="paper">
+    <div class="pain-card" data-in="0.1" style="left:140px;top:150px;--r:-4deg"><div class="co">APPLICATION #1</div><h3>Data Analyst · Oakline Foods</h3><div class="q">Upload your CV *</div><div class="file">📄 Alex_CV_final.docx</div><div class="q">Why do you want to work here? *</div><div class="box"></div></div>
+    <div class="pain-card" data-in="w:rewriting" style="left:190px;top:200px;--r:2deg"><div class="co">APPLICATION #12</div><h3>BI Analyst · Atlas Energy</h3><div class="q">Upload your CV *</div><div class="file">📄 Alex_CV_final_v7.docx</div><div class="q">Why do you want to work here? *</div><div class="box"></div></div>
+    <div class="pain-card" data-in="w:cover" style="left:240px;top:250px;--r:-2deg"><div class="co">APPLICATION #27</div><h3>Data Analyst · Bluebird Travel</h3><div class="q">Cover letter *</div><div class="file">📄 Cover_letter_v4_FINAL.docx</div><div class="q">Notice period *</div><div class="box"></div></div>
+    <div class="pain-card" data-in="w:same" style="left:290px;top:300px;--r:3deg"><div class="co">APPLICATION #41</div><h3>Senior Analyst · Meridian Bank</h3><div class="q">Do you have the right to work here? *</div><div class="box"></div><div class="q">Notice period *</div><div class="box"></div></div>
+    <div class="pain-card" data-in="w:again" data-off="0.4" style="left:340px;top:350px;--r:-1deg"><div class="co">APPLICATION #50</div><h3>Commercial Analyst · Kestrel</h3><div class="q">Why do you want to work here? *</div><div class="box"></div><div class="q">Upload your CV *</div><div class="file">📄 Alex_CV_final_v12.docx</div></div>
+    <div class="counter"><div class="k">APPLICATIONS SENT</div><div class="n" id="painN">0</div></div>
+    <svg class="penlayer"><path id="pen-pain" data-draw="w:replies" d="M1130 640 C 1300 628, 1480 650, 1700 632"/></svg>
+    <div class="note" data-in="w:replies" data-off="0.2" style="left:1240px;top:690px;--r:-3deg"><div class="k">replies</div><div class="big">2</div></div>
+  </div>
+</div></section>
+
+<!-- 2 TURN -->
+<section class="scene" data-scene="turn">
+  <div class="slam paper" style="z-index:1"><div class="H" style="font-size:120px;position:relative;z-index:1" data-in="0.1">Set it up <span class="em">once.</span></div><div class="H" style="font-size:200px;margin-top:20px;position:relative;z-index:1" data-in="w:applies"><span style="position:relative">It applies <span class="em">for you.</span><svg class="penlayer" style="left:-20px;top:120px;width:1500px;height:120px;z-index:-1" viewBox="0 0 1500 120"><path data-draw="w:applies" data-off="0.2" data-dur="0.6" d="M10 60 C 400 48, 900 70, 1460 52" style="stroke:#ffd84d;stroke-width:70;stroke-linecap:butt"/></svg></span></div></div>
+</section>
+
+<!-- 3 SETUP: the real Profile & CV and Job preferences pages -->
+<section class="scene" data-scene="setup"><div class="wipecard"><div class="no">01 / 04</div><div class="H tt">Set it up <span class="em">once.</span></div></div><div class="cam" id="cam-setup">
+  <iframe class="appframe" id="profFrame" src="/app/profile"></iframe>
+  <iframe class="appframe" id="prefFrame" src="/app/preferences" style="opacity:0"></iframe>
+  <svg class="cursor" id="cur-setup" viewBox="0 0 24 24"><path d="M4 2l15 11.2-6.3.9 3.7 7.3-3 1.5-3.7-7.4L4 19.6z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+  <div class="ripple" id="rip-setup"></div>
+  <svg class="penlayer"><path id="pen-read" data-draw="w:learns" data-off="1.1"/><path id="pen-pref" data-draw="w:titles" data-off="-0.1"/></svg>
+  <div class="note" id="note-read" data-in="w:experience" data-off="0.6" style="--r:-2deg"><div class="k">read in seconds</div>3 roles · 26 skills · 1 degree</div>
+  <div class="note" id="note-min" data-in="w:minutes" style="--r:2deg"><div class="k">set-up</div><div class="big">10 <span class="em">min</span></div><div style="font-size:26px;margin-top:6px">once. That's it.</div></div>
+</div></section>
+
+<!-- 4 TAILOR -->
+<section class="scene" data-scene="tailor"><div class="wipecard"><div class="no">02 / 04</div><div class="H tt">Tailor <span class="em">every</span> CV.</div></div><div class="cam" id="cam-tailor">
+  <div class="desk" style="position:absolute;inset:0;background:#e8eaee"></div>
+  <div class="win" style="left:0;top:0;width:960px;height:1080px;border-radius:0;box-shadow:none;border-right:1px solid #d0d4da">
+    <div class="tb">careers.lumenanalytics.example/jobs/senior-data-analyst</div>
+    <div class="jd">
+      <div class="co">LUMEN ANALYTICS</div>
+      <h1>Senior Data Analyst</h1>
+      <div class="meta">Dublin · Hybrid · Full-time</div>
+      <h3>What you'll do</h3>
+      <ul><li>Build <span class="kw">Power BI</span> dashboards the whole business relies on</li><li>Own our <span class="kw">SQL</span> models and <span class="kw">ETL</span> pipelines</li><li>Turn questions from <span class="kw">stakeholders</span> into clear <span class="kw">KPIs</span></li></ul>
+      <h3>What we're looking for</h3>
+      <ul><li>4+ years in analytics with <span class="kw">SQL</span> and <span class="kw">Python</span></li><li>Strong <span class="kw">data modelling</span> skills</li><li><span class="kw">Power BI</span> or Tableau</li><li><span class="kw" id="kw-ab">A/B testing</span> experience</li><li>Clear communication with non-technical teams</li></ul>
+    </div>
+  </div>
+  <div class="win" style="left:960px;top:0;width:960px;height:1080px;border-radius:0;box-shadow:none">
+    <div class="tb"><span id="docname">Alex_Morgan_CV_Lumen_Analytics.pdf</span>
+      <div class="ats" id="ats">Keyword match <span id="atsn">48</span>%</div></div>
+    <div class="doc">
+      <div class="sheetpage" id="cvpage">
+        <div class="cv-name">ALEX MORGAN</div>
+        <div class="cv-head">Senior Data Analyst · <span class="ins" data-ins="w:words">SQL · Python · Power BI</span></div>
+        <div class="cv-contact">alex.morgan@example.com · Dublin, Ireland · linkedin.com/in/alex-morgan-example</div>
+        <div class="cv-h">SUMMARY</div>
+        <div class="cv-p">Analyst with 5 years turning messy data into decisions. <span class="ins" data-ins="w:words" data-off="0.5">Builds Power BI dashboards and SQL data models that stakeholders use every week.</span></div>
+        <div class="cv-h">SKILLS</div>
+        <div class="cv-p"><b>Analytics:</b> <span class="ins" data-ins="w:only">SQL, Python (pandas), Power BI,</span> Excel<br><b>Data:</b> <span class="ins" data-ins="w:only" data-off="0.3">data modelling, ETL,</span> Google BigQuery<br><b>Ways of working:</b> <span class="ins" data-ins="w:skills">stakeholder reporting, KPI design</span></div>
+        <div class="cv-h">EXPERIENCE</div>
+        <div class="cv-role">Data Analyst, Contoso Retail <span>2021 – present</span></div>
+        <div class="cv-li">Built a <span class="ins" data-ins="w:really">Power BI KPI dashboard</span> used by 40 store managers each week</div>
+        <div class="cv-li">Rebuilt the sales <span class="ins" data-ins="w:really" data-off="0.3">ETL in SQL and Python</span>, cutting refresh time from 6 hours to 40 minutes</div>
+        <div class="cv-li">Ran pricing reviews with merchandising <span class="ins" data-ins="w:really" data-off="0.6">stakeholders</span></div>
+        <div class="cv-role">Junior Analyst, Fabrikam Insurance <span>2019 – 2021</span></div>
+        <div class="cv-li">Automated monthly claims reporting in Excel and SQL</div>
+      </div>
+      <div class="sheetpage" id="letterpage" style="opacity:0">
+        <div class="letter" id="letter"></div>
+      </div>
+    </div>
+  </div>
+  <svg class="penlayer"><path id="pen-ats" data-draw="w:keyword"/><path id="pen-ab" data-draw="w:have" data-off="0.1"/></svg>
+  <div class="note" id="note-ab" data-in="w:have" data-off="0.3" style="left:380px;top:700px;--r:2deg;font-size:26px"><div class="k">not on Alex's CV</div>A/B testing: not added.</div>
+  <div class="note" id="note-ats" data-in="w:keyword" data-off="0.2" style="left:560px;top:150px;--r:-2deg"><div class="k">keyword match</div><div class="big">48% → <span class="em">79%</span></div></div>
+</div>
+</section>
+
+<!-- 5 APPLY -->
+<section class="scene" data-scene="apply"><div class="wipecard"><div class="no">03 / 04</div><div class="H tt"><span class="em">Apply.</span></div></div><div class="cam" id="cam-apply">
+  <div class="browser">
+    <div class="page">
+      <div class="form-page" id="formpage"><div class="form-wrap">
+        <div class="fhead"><div class="co">LUMEN ANALYTICS</div><h1>Senior Data Analyst</h1><div class="meta">Dublin · Hybrid · Full-time</div></div>
+        <div class="fgrid">
+          <div class="f"><label>First name <i>*</i></label><div class="in" data-ty="Alex"></div></div>
+          <div class="f"><label>Last name <i>*</i></label><div class="in" data-ty="Morgan"></div></div>
+          <div class="f"><label>Email <i>*</i></label><div class="in" data-ty="alex.morgan@example.com"></div></div>
+          <div class="f"><label>Phone</label><div class="in" data-ty="+353 87 123 4567"></div></div>
+          <div class="f"><label>Resume/CV <i>*</i></label><div class="in" data-file="Alex_Morgan_CV_Lumen_Analytics.pdf"></div></div>
+          <div class="f"><label>Cover letter</label><div class="in" data-file="Cover_Letter_Lumen_Analytics.pdf"></div></div>
+          <div class="f full"><label>Why do you want to work at Lumen Analytics? <i>*</i></label><div class="in" style="min-height:120px" data-ty="Your self-serve reporting is the kind of work I've been doing at Contoso Retail: Power BI dashboards and SQL models that managers open every week. I'd like to do it at your scale."></div></div>
+          <div class="f"><label>Do you have the right to work in Ireland? <i>*</i></label><div class="in" data-ty="Yes ▾"></div></div>
+          <div class="f"><label>Notice period <i>*</i></label><div class="in" data-ty="One month ▾"></div></div>
+          <div class="f full" id="codesec"><label>Security code <i>*</i> <span style="font-weight:400;color:#57606a">— we emailed a code to alex.morgan@example.com</span></label><div class="codebox" id="codebox"></div></div>
+        </div>
+        <div class="submit" id="submitbtn">Submit application</div>
+      </div></div>
+      <svg class="penlayer" style="z-index:29"><path id="pen-code" data-draw="w:security" data-off="0.6"/></svg>
+      <div class="notif" id="notif"><div class="ic" style="background:#fff;border:1px solid #e3e3e3"><svg width="28" height="22" viewBox="0 0 28 22"><path d="M2 3v16h5V8.5l7 5 7-5V19h5V3l-12 8.5z" fill="#ea4335"/></svg></div>
+        <div><div class="app"><span>GMAIL</span><span>now</span></div><b>Security code for your application to Lumen Analytics</b><small>Copy and paste this code into the security code field on your application: R4tW9mKe</small></div></div>
+      <div class="stampx" style="left:1180px;top:330px" data-in="w:submits" data-off="0.55" data-fx="stamp">SUBMITTED</div>
+      <div class="thanks" id="thanks"><svg width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#1a7f37" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg><h2>Thank you for applying to Lumen Analytics.</h2><p>Your application has been received. We'll be in touch.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 6 DASHBOARD: the real dashboard -->
+<section class="scene" data-scene="dash"><div class="wipecard"><div class="no">04 / 04</div><div class="H tt">Stay in <span class="em">control.</span></div></div><div class="cam" id="cam-dash">
+  <iframe class="appframe" id="dashFrame" src="/app"></iframe>
+  <svg class="cursor" id="cur-dash" viewBox="0 0 24 24"><path d="M4 2l15 11.2-6.3.9 3.7 7.3-3 1.5-3.7-7.4L4 19.6z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+  <div class="ripple" id="rip-dash"></div>
+  <svg class="penlayer"><path id="pen-match" data-draw="w:keyword" data-off="0.75"/><path id="pen-docs" data-draw="w:exact" data-off="1.4"/></svg>
+  <div class="note" id="note-docs" data-in="w:sent" style="--r:-3deg"><div class="k">for every application</div>the CV &amp; letter <span class="em" style="font-size:38px">it sent</span></div>
+</div></section>
+
+<!-- 7 SKILLS REPORT (Pro and Max) -->
+<section class="scene" data-scene="skills"><div class="cam" id="cam-skills">
+  <iframe class="appframe" id="skillFrame" src="/app"></iframe>
+  <svg class="penlayer"><path id="pen-skills" data-draw="w:skills" data-off="0.1"/></svg>
+  <div class="note" id="note-skills" data-in="w:Pro" data-off="0.2" style="--r:3deg"><div class="k">Pro &amp; Max</div>Skills report</div>
+</div></section>
+
+<!-- 8 TRUST -->
+<section class="scene" data-scene="trust"><div class="cam" id="cam-trust"><div class="paper"></div>
+  <div class="panel" style="left:150px;top:150px;--r:0deg" data-in="0.1">
+    <div class="chk"><div class="bx"><svg viewBox="0 0 96 96"><path data-draw="w:never" d="M14 50 L 38 74 L 86 10"/></svg></div><div class="H t">Never makes things <span class="em">up.</span></div></div>
+    <div class="chk"><div class="bx"><svg viewBox="0 0 96 96"><path data-draw="w:off" d="M14 50 L 38 74 L 86 10"/></svg></div><div class="H t">Skills you lack stay <span class="em">off.</span></div></div>
+    <div class="chk"><div class="bx" style="border-color:#c98a00"><svg viewBox="0 0 96 96"><path data-draw="w:asks" d="M30 30 C 30 8, 70 8, 66 32 C 63 46, 48 46, 48 60 M48 78 L48 80"/></svg></div><div class="H t">Unsure? It <span class="em">asks you.</span></div></div>
+  </div>
+</div></section>
+
+<!-- 9 TRIAL (outro page 1, new) -->
+<section class="scene" data-scene="trial"><div class="ol" id="ol-trial">
+  <div class="o1" style="flex-direction:row;gap:110px;padding-bottom:0">
+    <div style="display:flex;flex-direction:column;align-items:flex-start;gap:26px">
+      <div class="o-icon" data-in="0.05" style="width:120px;height:120px">
+        <img src="/brand/mascot-512.png" alt="" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+      <div class="tr-name" data-in="0.2">Try <span class="em">JobBot</span> free</div>
+      <div class="tr-url" data-in="w:JobBotApp">jobbotapp.pages.dev</div>
+      <div class="tr-facts" data-in="w:Ten"><span>10 applications</span><span>3 days</span><span>no card</span></div>
+    </div>
+    <div class="o2-qr" data-in="0.4" style="position:relative"><div class="k">SCAN TO START</div><div class="im"><img src="assets/qr-app.png" alt=""></div><div class="u">jobbotapp.pages.dev</div></div>
+  </div>
+  <div class="o-fine">Product shown with sample data for illustration.</div>
+</div></section>
+
+<!-- 10 DEMO (outro page 2) -->
+<section class="scene" data-scene="demo"><div class="ol" id="ol-demo">
+  <div class="o1">
+    <div class="o-icon" data-in="0.05"><img src="/brand/mascot-512.png" alt="" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+    <div class="o-name" data-in="0.2">Job<span>Bot</span></div>
+    <div class="o-tag" data-in="0.35">Find · Tailor · Write · Apply · Track</div>
+    <div class="o-btn" data-in="w:Book">Book a live demo</div>
+    <div class="o-pills" data-in="w:email"><div class="o-pill"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e5432a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>hksahni0@gmail.com</div><div class="or">or</div>
+      <div class="o-pill"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e5432a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/></svg>calendly.com/prateeksahni/catchup</div></div>
+    <div style="margin-top:8px;color:#555;font:500 24px/1 Inter" data-in="w:call">Every field · your CV, your rules</div>
+  </div>
+  <div class="o-fine">Product shown with sample data for illustration.</div>
+</div></section>
+
+<!-- 11 CREATOR (outro page 3) -->
+<section class="scene" data-scene="creator"><div class="ol" id="ol-creator">
+  <div class="o2-tag" data-in="0">DESIGNED &amp; BUILT BY</div>
+  <div class="o2-left">
+    <div class="o2-ring" id="o2ring" data-in="0.1"><img src="assets/prateek.jpg" alt=""></div>
+    <div class="o2-name" data-in="0.3">Prateek Sahni<span>, MEng</span></div>
+    <div class="o2-role" data-in="0.45">AI Software Builder</div>
+    <div class="o2-blurb" data-in="0.6">Builds AI-powered software — CRMs, automation and AI agents. Built JobBot end to end: job search, CV tailoring, form automation and tracking.</div>
+    <div class="o2-quote" data-in="0.75">“Asking why. Building what's useful.”</div>
+  </div>
+  <div class="o2-right">
+    <div class="o2-qr" data-in="0.35"><div class="k">SCAN TO VISIT</div><div class="im"><img src="assets/qr-site.png" alt=""></div><div class="u">prateeksahni.pages.dev</div></div>
+    <div class="o2-grid" id="o2grid"></div>
+  </div>
+</div></section>
+
+<div id="cap"><span id="capline" style="display:none"></span></div>
+<script id="contacts" type="application/json">[{"label": "Email", "bg": "#ea4335", "svg": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z\"><\/path><\/svg>"}, {"label": "LinkedIn", "bg": "#0a66c2", "svg": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z\"><\/path><\/svg>"}, {"label": "GitHub", "bg": "#181717", "svg": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2c-3.34.73-4.04-1.6-4.04-1.6-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.6-2.67-.31-5.47-1.34-5.47-5.94 0-1.31.47-2.39 1.24-3.23-.13-.3-.54-1.53.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.65.24 2.87.12 3.18.77.84 1.23 1.92 1.23 3.23 0 4.61-2.8 5.63-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .3Z\"><\/path><\/svg>"}, {"label": "Instagram", "bg": "linear-gradient(45deg, #f9ce34, #ee2a7b 50%, #6228d7)", "svg": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"5\"><\/rect><circle cx=\"12\" cy=\"12\" r=\"4\"><\/circle><circle cx=\"17.3\" cy=\"6.7\" r=\".6\" fill=\"currentColor\"><\/circle><\/g><\/svg>"}, {"label": "X (Twitter)", "bg": "#000000", "svg": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93Zm-1.29 19.5h2.04L6.49 3.24H4.3l13.31 17.41Z\"><\/path><\/svg>"}, {"label": "Book a call", "bg": "#006bff", "svg": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M19.655 14.262c.281 0 .557.023.828.064 0 .005-.005.01-.005.014-.105.267-.234.534-.381.786l-1.219 2.106c-1.112 1.936-3.177 3.127-5.411 3.127h-2.432c-2.23 0-4.294-1.191-5.412-3.127l-1.218-2.106a6.251 6.251 0 0 1 0-6.252l1.218-2.106C6.736 4.832 8.8 3.641 11.035 3.641h2.432c2.23 0 4.294 1.191 5.411 3.127l1.219 2.106c.147.252.271.519.381.786 0 .004.005.009.005.014-.267.041-.543.064-.828.064-1.816 0-2.501-.607-3.291-1.306-.764-.676-1.711-1.517-3.44-1.517h-1.029c-1.251 0-2.387.455-3.2 1.278-.796.805-1.233 1.904-1.233 3.099v1.411c0 1.196.437 2.295 1.233 3.099.813.823 1.949 1.278 3.2 1.278h1.034c1.729 0 2.676-.841 3.439-1.517.791-.703 1.471-1.306 3.287-1.301Zm.005-3.237c.399 0 .794-.036 1.179-.11-.002-.004-.002-.01-.002-.014-.073-.414-.193-.823-.349-1.218.731-.12 1.407-.396 1.986-.819 0-.004-.005-.013-.005-.018-.331-1.085-.832-2.101-1.489-3.03-.649-.915-1.435-1.719-2.331-2.395-1.867-1.398-4.088-2.138-6.428-2.138-1.448 0-2.855.28-4.175.841-1.273.543-2.423 1.315-3.407 2.299S2.878 6.552 2.341 7.83c-.557 1.324-.842 2.726-.842 4.175 0 1.448.281 2.855.842 4.174.542 1.274 1.314 2.423 2.298 3.407s2.129 1.761 3.407 2.299c1.324.556 2.727.841 4.175.841 2.34 0 4.561-.74 6.428-2.137a10.815 10.815 0 0 0 2.331-2.396c.652-.929 1.158-1.949 1.489-3.03 0-.004.005-.014.005-.018-.579-.423-1.255-.699-1.986-.819.161-.395.276-.804.349-1.218.005-.009.005-.014.005-.023.869.166 1.692.506 2.404 1.035.685.505.552 1.075.446 1.416C22.184 20.437 17.619 24 12.221 24c-6.625 0-12-5.375-12-12s5.37-12 12-12c5.398 0 9.963 3.563 11.471 8.464.106.341.239.915-.446 1.421-.717.529-1.535.873-2.404 1.034.128.716.128 1.45 0 2.166-.387-.074-.782-.11-1.182-.11-4.184 0-3.968 2.823-6.736 2.823h-1.029c-1.899 0-3.15-1.357-3.15-3.095v-1.411c0-1.738 1.251-3.094 3.15-3.094h1.034c2.768 0 2.552 2.823 6.731 2.827Z\"><\/path><\/svg>"}]</script>
+<script>
+  const TIMING = window.TIMING, DURATION = TIMING.duration;
+  const clamp = x => Math.min(Math.max(x, 0), 1);
+  const ease = x => 1 - Math.pow(1 - clamp(x), 3);
+  const inout = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+  const norm = s => s.toLowerCase().replace(/[^a-z0-9-]/g, '');
+  const SC = Object.fromEntries(TIMING.scenes.map(s => [s.id, s]));
+  const kw = (scene, word) => { const w = TIMING.words.find(x => x.scene === scene && norm(x.text) === norm(word)); return w ? w.t : SC[scene].start; };
+  const when = (scene, spec, off = 0) => (typeof spec === 'string' && spec.startsWith('w:') ? kw(scene, spec.slice(2)) : SC[scene].start + Number(spec)) + Number(off);
+  const $ = id => document.getElementById(id);
+
+  // Keyframe track: keys [{at, ...values}]; each move takes `dur` seconds and arrives at `at`.
+  function track(keys, t, dur = 0.9) {
+    let v = { ...keys[0] };
+    for (let i = 1; i < keys.length; i++) {
+      const k = keys[i], d = k.dur || dur, p = inout((t - (k.at - d)) / d);
+      if (p <= 0) break;
+      for (const n in k) if (n !== 'at' && n !== 'dur' && typeof k[n] === 'number') v[n] = v[n] + (k[n] - v[n]) * p;
+    }
+    return v;
+  }
+  // Camera: s = zoom, x/y = the content point (px) kept at the centre, clamped to the edges.
+  function cam(el, v) {
+    const s = v.s, tx = Math.min(0, Math.max(1920 - 1920 * s, 960 - v.x * s)), ty = Math.min(0, Math.max(1080 - 1080 * s, 540 - v.y * s));
+    el.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`;
+  }
+  function cursor(el, rip, keys, t) {
+    const v = track(keys, t, 0.65);
+    el.style.transform = `translate(${v.x - 6}px, ${v.y - 3}px)`;
+    el.style.opacity = String(v.o == null ? 1 : v.o);
+    const c = keys.filter(k => k.click && t >= k.at && t < k.at + 0.5).pop();
+    if (rip) { if (c) { const p = (t - c.at) / 0.5; rip.style.left = c.x + 'px'; rip.style.top = c.y + 'px'; rip.style.opacity = String(1 - p); rip.style.transform = `scale(${0.4 + p})`; } else rip.style.opacity = '0'; }
+  }
+  // A hand-drawn loop around (cx, cy): a little more than one turn, with a wobbly radius.
+  function rough(cx, cy, rx, ry, seed = 1) {
+    const pts = [], n = 46, a0 = -2.2 + seed * .7;
+    for (let i = 0; i <= n; i++) {
+      const a = a0 + (i / n) * Math.PI * 2.18, w = 1 + .05 * Math.sin(i * .9 + seed * 3) + .04 * Math.sin(i * .37 + seed);
+      pts.push(`${(cx + Math.cos(a) * rx * w * (1 + i / n * .06)).toFixed(1)} ${(cy + Math.sin(a) * ry * w).toFixed(1)}`);
+    }
+    return 'M' + pts.join(' L');
+  }
+  const underline = (x1, x2, y) => `M${x1} ${y + 3} C ${x1 + (x2 - x1) * .3} ${y - 4}, ${x1 + (x2 - x1) * .7} ${y + 6}, ${x2} ${y - 2}`;
+  const box = (el, host) => { const a = el.getBoundingClientRect(), h = host.getBoundingClientRect(), s = h.width / 1920; return { x: (a.left - h.left) / s, y: (a.top - h.top) / s, w: a.width / s, h: a.height / s }; };
+  const typed = (txt, p) => txt.slice(0, Math.round(txt.length * clamp(p)));
+
+  // ---------- the real app in iframes (1280x720, shown at 1.5x) ----------
+  const docOf = id => { const f = $(id); return f && f.contentDocument && f.contentDocument.body ? f.contentDocument : null; };
+  const byText = (doc, sel, text) => doc && [...doc.querySelectorAll(sel)].find(e => e.textContent.trim().startsWith(text));
+  // an element's box in the 1920x1080 frame (the iframe is scaled 1.5x from its top-left)
+  const R = (el, k = 1.5) => { const r = el.getBoundingClientRect(); return { x: r.left * k, y: r.top * k, w: r.width * k, h: r.height * k, cx: (r.left + r.width / 2) * k, cy: (r.top + r.height / 2) * k }; };
+  const scrollTo = (doc, y) => { if (doc && doc.scrollingElement) doc.scrollingElement.scrollTop = y; };
+  const docY = (doc, el) => el.getBoundingClientRect().top + doc.scrollingElement.scrollTop;  // page position, independent of scroll
+
+  // ---------- creator contacts ----------
+  const SHORT = { Email: 'hksahni0@gmail.com', LinkedIn: 'in/prateek-sahni-meng', GitHub: '@hksahni0-ux', Instagram: '@prateek_lee', 'X (Twitter)': '@prateek_lee', 'Book a call': 'calendly/prateeksahni' };
+  $('o2grid').innerHTML = JSON.parse($('contacts').textContent).map((c, i) =>
+    `<div class="o2-ct" data-in="${0.55 + i * 0.1}"><div class="i" style="background:${c.bg}">${c.svg}</div><div style="min-width:0"><b>${c.label}</b><small>${SHORT[c.label]}</small></div></div>`).join('')
+    + `<div class="o2-ct app" data-in="1.2"><div class="i" style="background:#fff;border:2px solid #141414;padding:4px"><img src="/brand/mascot-512.png" alt="" style="width:100%;height:100%;object-fit:contain;display:block"></div><div style="min-width:0"><b>Try JobBot free</b><small style="color:#141414;font-weight:700">jobbotapp.pages.dev · 10 applications, no card</small></div></div>`;
+  for (let i = 0; i < 8; i++) $('codebox').insertAdjacentHTML('beforeend', '<span></span>');
+  const CODE8 = 'R4tW9mKe';
+  const LETTER = `Dear Lumen Analytics team,
+
+I turn messy data into decisions people use. At Contoso Retail I built the Power BI KPI dashboard our 40 store managers open every week, and rebuilt our sales ETL in SQL and Python, cutting the refresh from 6 hours to 40 minutes.
+
+Your focus on self-serve reporting is exactly the work I want to do next: clear SQL models, dashboards that answer real questions, and close work with stakeholders.
+
+I'd welcome a conversation.
+
+Alex Morgan`;
+
+  // ---------- captions: up to ~9 words, split at punctuation ----------
+  const SCRIPT = window.SCRIPT || {};
+  for (const id in SCRIPT) {
+    const toks = SCRIPT[id].split(/\s+/); let k = 0;
+    TIMING.words.filter(w => w.scene === id).forEach(w => {
+      for (let j = k; j < Math.min(k + 4, toks.length); j++) if (norm(toks[j]).startsWith(norm(w.text)) || norm(w.text).startsWith(norm(toks[j]))) { w.full = toks[j]; k = j + 1; break; }
+    });
+  }
+  // the spoken web address ("JobBotApp dot pages dot dev") is captioned as it is written
+  { const W = TIMING.words, i = W.findIndex(w => w.text === 'JobBotApp');
+    if (i >= 0 && W[i + 4]) { const last = W[i + 4]; W[i].full = 'jobbotapp.pages.dev.'; W[i].d = last.t + last.d - W[i].t; W.splice(i + 1, 4); } }
+  const shown = w => w.full || w.text;
+  const cues = []; let cur = null;
+  TIMING.words.forEach((w, i) => {
+    const prev = TIMING.words[i - 1];
+    const pt = prev && (prev.full || prev.text);
+    const brk = !cur || prev.scene !== w.scene || cur.words.length >= 9 || (/[,:]$/.test(pt) && cur.words.length >= 4) || /[.?!]$/.test(pt);
+    if (brk) { cur = { words: [] }; cues.push(cur); }
+    cur.words.push(w);
+  });
+  cues.forEach((c, i) => { c.a = c.words[0].t - 0.08; const l = c.words[c.words.length - 1]; c.b = Math.min(l.t + l.d + 0.5, cues[i + 1] ? cues[i + 1].words[0].t - 0.08 : 1e9); });
+  const capEl = $('capline'); let capShown = null;
+
+  const fired = {};
+  const once = (key, fn) => { if (!fired[key]) { fired[key] = 1; fn(); } };
+
+  window.render = function (t) {
+    for (const s of TIMING.scenes) {
+      const el = document.querySelector(`[data-scene="${s.id}"]`);
+      const last = s === TIMING.scenes[TIMING.scenes.length - 1];
+      const on = (t >= s.start || s === TIMING.scenes[0]) && (t < s.end || last);
+      el.style.display = on ? 'block' : 'none';
+      if (!on) continue;
+      el.style.opacity = String(Math.min(s === TIMING.scenes[0] ? 1 : clamp((t - s.start) / 0.3), last ? 1 : 1 - clamp((t - (s.end - 0.3)) / 0.3)));
+      el.querySelectorAll('[data-in]').forEach(e => {
+        const p = (t - when(s.id, e.dataset.in, e.dataset.off)) / 0.45, fx = e.dataset.fx;
+        e.style.opacity = String(clamp(p * 1.5));
+        e.style.transform = fx === 'stamp' ? `scale(${1.6 - 0.6 * ease(p * 1.8)}) rotate(var(--r, 0deg))` : `translateY(${(1 - ease(p)) * 18}px) rotate(var(--r, 0deg))`;
+      });
+      const wc = el.querySelector(':scope > .wipecard');
+      if (wc) { const p = ease((t - s.start - 0.85) / 0.5); wc.style.transform = `translateX(${-1920 * p}px)`; wc.style.display = p >= 1 ? 'none' : 'flex'; }
+      SCENES[s.id] && SCENES[s.id](t, s);
+      el.querySelectorAll('path[data-draw]').forEach(p => {
+        if (!p.getAttribute('d')) return;
+        const L = p.getTotalLength(), q = clamp((t - when(s.id, p.dataset.draw, p.dataset.off)) / Number(p.dataset.dur || 0.55));
+        p.style.strokeDasharray = L; p.style.strokeDashoffset = String(L * (1 - inout(q)));
+      });
+    }
+    const c = cues.find(c => t >= c.a && t < c.b);
+    if (c !== capShown) { capEl.innerHTML = c ? c.words.map(w => `<span class="w">${shown(w).replace(/</g, '&lt;')}</span>`).join(' ') : ''; capEl.style.display = c ? 'inline-block' : 'none'; capShown = c; }
+    if (c) [...capEl.children].forEach((sp, i) => { const w = c.words[i], nx = c.words[i + 1]; sp.classList.toggle('on', t >= w.t && t < (nx ? nx.t : w.t + w.d + 0.25)); });
+    $('cap').style.opacity = String(1 - clamp((t - (TIMING.words[TIMING.words.length - 1].t + 1.2)) / 0.4));
+  };
+
+  const SCENES = {
+    hook(t, s) {
+      cam($('cam-hook'), { s: 1, x: 960, y: 540 });
+      const d = docOf('hookFrame'), kpi = byText(d, '[data-slot="card"]', 'This month');
+      if (!d || !kpi) return;
+      const K = .703;  // the dashboard is shown at 0.703x inside the tilted shot
+      // Still until "JobBot" (frame 0 is the thumbnail), then the dashboard comes alive:
+      // it scrolls to the applications and, on "busywork", opens the top one.
+      const tJ = kw('hook', 'JobBot'), tB = kw('hook', 'busywork');
+      const list = byText(d, '[data-slot="card"]', 'Applications');
+      scrollTo(d, track([{ y: 0 }, { at: tJ - 0.15, y: 0 }, { at: tJ + 0.65, y: list ? Math.max(0, docY(d, list) - 20) : 0, dur: 0.8 }], t).y);
+      const r = R(kpi, K);
+      $('pen-hook').setAttribute('d', rough(r.cx, r.cy, r.w * .62, r.h * .62, 2));
+      $('pen-hook').style.strokeDasharray = 'none';
+      $('pen-hook').style.opacity = String(1 - clamp((t - (tJ - 0.25)) / 0.25));
+      const row = [...d.querySelectorAll('tr')].find(x => x.textContent.includes('Senior Data Analyst'));
+      if (row) {
+        const rr = R(row, K), at = { x: rr.x + 120, y: rr.cy };
+        if (t >= tB) once('hookrow', () => row.click());
+        cursor($('cur-hook'), $('rip-hook'), [{ x: 860, y: 470, o: 0 }, { at: tJ + 0.3, x: 760, y: 420, o: 1, dur: 0.3 }, { at: tB - 0.05, x: at.x, y: at.y, click: 1 }], t);
+      }
+    },
+    pain(t, s) {
+      const a = kw('pain', 'Every'), b = kw('pain', 'Fifty');
+      $('painN').textContent = String(Math.round(50 * Math.pow(clamp((t - a) / (b - a)), 1.6)));
+      cam($('cam-pain'), track([{ s: 1, x: 960, y: 540 }, { at: s.end, s: 1.05, x: 1100, y: 560, dur: s.end - s.start }], t));
+    },
+    setup(t, s) {
+      const pd = docOf('profFrame'), fd = docOf('prefFrame');
+      if (!pd || !fd) return;
+      const tU = kw('setup', 'Upload'), tL = kw('setup', 'learns'), tT = kw('setup', 'Then'), tM = kw('setup', 'minutes');
+      const tOpen = s.start + 1.35, tUp = Math.max(tU + 0.85, tOpen + 0.35);  // the chapter card is gone at tOpen
+      const drop = byText(pd, 'label, div', 'Upload your CV') || pd.querySelector('input[type=file]')?.parentElement;
+      // the upload: Alex's CV goes into the real file input, and the page reads it
+      if (t >= tUp + 0.05) once('cv', () => { const inp = pd.querySelector('input[type=file]'); const dt = new DataTransfer();
+        dt.items.add(new File(['x'], 'Alex_Morgan_CV.docx', { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }));
+        inp.files = dt.files; inp.dispatchEvent(new Event('change', { bubbles: true })); });
+      const readCard = byText(pd, '[data-slot="card"]', 'What JobBot read');
+      // profile page: zoom on the CV card, then follow down to what it read
+      const pScroll = track([{ y: 0 }, { at: tL + 1.0, y: readCard ? Math.max(0, docY(pd, readCard) - 150) : 0, dur: 1 }], t).y;
+      scrollTo(pd, pScroll);
+      const up = drop ? R(drop) : { cx: 720, cy: 560, x: 600, y: 450, w: 400, h: 200 };
+      // preferences page fades in at "Then" and scrolls down through work mode, countries and job titles
+      const fade = clamp((t - tT) / 0.4);
+      $('prefFrame').style.opacity = String(fade);
+      const sec = n => byText(fd, '[data-slot="card"]', n), titles = fd.getElementById('include_keywords');
+      const yOf = el => el ? Math.max(0, docY(fd, el) - 110) : 0;
+      const fScroll = track([{ y: 0 }, { at: kw('setup', 'countries') + 0.2, y: yOf(sec('Countries')), dur: 0.8 },
+        { at: kw('setup', 'titles') + 0.1, y: titles ? Math.max(0, docY(fd, titles) - 300) : 0, dur: 0.8 }], t).y;
+      scrollTo(fd, fScroll);
+      cam($('cam-setup'), fade < 1
+        ? track([{ s: 1, x: 960, y: 540 }, { at: tL + 1.0, s: 1.2, x: 900, y: 520 }], t)
+        : track([{ s: 1, x: 960, y: 540 }, { at: kw('setup', 'remote') + 0.3, s: 1.15, x: 1000, y: 470 }, { at: tM, s: 1, x: 960, y: 540 }], t));
+      cursor($('cur-setup'), $('rip-setup'), [{ x: 1500, y: 900 }, { at: tUp, x: up.cx, y: up.cy, click: 1 }, { at: tL + 1.0, x: 1300, y: 760 },
+        { at: tT + 0.5, x: 1500, y: 950, o: fade < 1 ? 1 : 0 }], t);
+      $('cur-setup').style.opacity = String(1 - fade);
+      if (readCard) { const r = R(readCard); const vis = Math.min(r.h, 1040 - r.y); $('pen-read').setAttribute('d', rough(r.cx, r.y + vis * .55, r.w * .56, vis * .42, 3));
+        Object.assign($('note-read').style, { left: (r.x + r.w + 40) + 'px', top: (r.y + 60) + 'px' }); }
+      $('pen-read').parentNode.style.opacity = $('note-read').style.visibility = '';
+      $('pen-read').style.opacity = String(1 - fade); $('note-read').style.display = fade > .5 ? 'none' : '';
+      if (titles) { const r = R(titles.closest('.grid') || titles); $('pen-pref').setAttribute('d', rough(r.cx, r.cy, r.w * .58, r.h * .9, 5)); }
+      $('pen-pref').style.opacity = String(fade);
+      Object.assign($('note-min').style, { left: '1240px', top: '640px' });
+    },
+    tailor(t, s) {
+      const tC = kw('tailor', 'cover');
+      cam($('cam-tailor'), track([{ s: 1, x: 960, y: 540 }, { at: kw('tailor', 'words') + 0.2, s: 1.18, x: 1100, y: 470, dur: 1.4 }, { at: kw('tailor', 'have'), s: 1, x: 960, y: 540, dur: 0.8 }, { at: kw('tailor', 'keyword'), s: 1.35, x: 1250, y: 300 }, { at: tC + 0.2, s: 1.18, x: 1430, y: 480 }], t));
+      document.querySelectorAll('[data-scene="tailor"] .kw').forEach((k, i) => { const on = t > kw('tailor', 'words') + i * 0.15; k.style.background = on ? (k.id === 'kw-ab' ? '#fde2dd' : '#fff3b0') : 'transparent'; });
+      document.querySelectorAll('[data-ins]').forEach(e => { const p = clamp((t - when('tailor', e.dataset.ins, e.dataset.off)) / 0.4); e.style.background = `rgba(201,242,212,${p})`; e.style.opacity = String(0.25 + 0.75 * p); });
+      const a = kw('tailor', 'forty-eight'), b = kw('tailor', 'seventy-nine');
+      $('atsn').textContent = Math.round(48 + 31 * inout((t - a) / (b - a + 0.3)));
+      const lp = clamp((t - tC) / 0.4);
+      $('cvpage').style.opacity = String(1 - lp); $('letterpage').style.opacity = String(lp);
+      $('docname').textContent = t > tC ? 'Cover_Letter_Lumen_Analytics.pdf' : 'Alex_Morgan_CV_Lumen_Analytics.pdf';
+      $('ats').style.opacity = String(1 - lp);
+      const ab = box($('ats'), $('cam-tailor'));
+      $('pen-ats').setAttribute('d', rough(ab.x + ab.w / 2, ab.y + ab.h / 2, ab.w * .7, ab.h * 1.2, 4));
+      const kb = box($('kw-ab'), $('cam-tailor'));
+      $('pen-ab').setAttribute('d', `M${kb.x - 6} ${kb.y + kb.h / 2 + 2} L${kb.x + kb.w + 6} ${kb.y + kb.h / 2 - 2}`);
+      const gone = clamp((t - kw('tailor', 'keyword')) / 0.3);
+      $('pen-ab').parentNode.style.opacity = ''; $('pen-ab').style.opacity = String(1 - lp);
+      $('note-ab').style.display = gone >= 1 ? 'none' : '';
+      $('pen-ats').style.opacity = String(1 - lp); $('note-ats').style.display = lp > .5 ? 'none' : '';
+      $('letter').textContent = typed(LETTER, (t - tC - 0.3) / (s.end - tC - 0.6)) + (t > tC && t < s.end - 0.3 ? '|' : '');
+    },
+    apply(t, s) {
+      const fields = [...document.querySelectorAll('#formpage [data-ty], #formpage [data-file]')];
+      const t0 = s.start + 1.15, tV = kw('apply', 'security'), tS = kw('apply', 'submits');
+      const spans = [0.1, 0.1, 0.18, 0.18, 0.1, 0.1, 0.55, 0.1, 0.12];
+      let at = t0;
+      fields.forEach((f, i) => {
+        const d = spans[i], p = (t - at) / d;
+        if (f.dataset.ty) f.textContent = typed(f.dataset.ty, p);
+        else f.innerHTML = p > 0 ? `<span class="filechip"><span class="w" style="background:#d93025">PDF</span>${f.dataset.file}</span>` : '';
+        f.classList.toggle('focus', p > 0 && p < 1.15);
+        at += d + 0.03;
+      });
+      const scroll = track([{ y: 0 }, { at: t0 + 1.2, y: 300, dur: 0.6 }, { at: tV, y: 560, dur: 0.7 }], t);
+      $('formpage').style.transform = `translateY(${-scroll.y}px)`;
+      const n = clamp((t - (tV - 0.5)) / 0.35);
+      $('notif').style.opacity = String(n * (1 - clamp((t - tS) / 0.4))); $('notif').style.transform = `translateX(${(1 - ease(n)) * 560}px)`;
+      [...$('codebox').children].forEach((b, i) => { const on = t > tV + 0.5 + i * 0.07; b.textContent = on ? CODE8[i] : ''; b.style.borderColor = on ? '#1a73e8' : ''; });
+      $('submitbtn').style.background = t > tS - 0.1 && t < tS + 0.2 ? '#1557b0' : '';
+      $('thanks').style.opacity = String(clamp((t - tS - 0.45) / 0.3));
+      const cb = box($('codebox'), $('cam-apply'));
+      $('pen-code').setAttribute('d', rough(cb.x + cb.w / 2, cb.y + cb.h / 2, cb.w * .62, cb.h * 1.05, 5));
+      $('pen-code').parentNode.style.opacity = String(1 - clamp((t - tS) / 0.3));
+      cam($('cam-apply'), track([{ s: 1, x: 960, y: 540 }, { at: tV, s: 1.2, x: 1200, y: 420 }, { at: tS + 0.3, s: 1, x: 960, y: 540 }], t));
+    },
+    dash(t, s) {
+      const d = docOf('dashFrame');
+      if (!d) return;
+      const tL = kw('dash', 'lands'), tK = kw('dash', 'keyword'), tE = kw('dash', 'exact');
+      const list = byText(d, '[data-slot="card"]', 'Applications');
+      const tOpen = s.start + 1.35;
+      scrollTo(d, track([{ y: 0 }, { at: tOpen + 1.0, y: 0 }, { at: tK + 0.3, y: list ? Math.max(0, docY(d, list) - 40) : 0, dur: 0.9 }], t).y);
+      const row = [...d.querySelectorAll('tr')].find(r => r.textContent.includes('Senior Data Analyst'));
+      const chip = row && byText(row, 'span', 'Keyword match');
+      const rr = row ? R(row) : { cx: 700, cy: 500 }, cr = chip ? R(chip) : null;
+      const tClick = tK + 1.6;
+      if (t >= tClick && row) once('row', () => row.click());
+      const sheet = d.querySelector('[data-slot="sheet-content"], [role="dialog"]');
+      const btn = sheet && [...sheet.querySelectorAll('a')].find(a => a.textContent.trim() === 'CV');
+      const btn2 = sheet && [...sheet.querySelectorAll('a')].find(a => a.textContent.trim() === 'Cover letter');
+      if (cr) $('pen-match').setAttribute('d', underline(cr.x - 4, cr.x + cr.w + 6, cr.y + cr.h + 4));
+      $('pen-match').style.opacity = String(1 - clamp((t - tClick) / 0.3));
+      if (btn && btn2) { const a = R(btn), b = R(btn2); $('pen-docs').setAttribute('d', rough((a.x + b.x + b.w) / 2, a.cy, (b.x + b.w - a.x) * .62, a.h * 1.5, 6));
+        Object.assign($('note-docs').style, { left: (a.x - 120) + 'px', top: (a.y + a.h + 70) + 'px' }); }
+      cam($('cam-dash'), t < tClick + 0.3
+        ? track([{ s: 1, x: 960, y: 540 }, { at: tK + 0.3, s: 1, x: 960, y: 540 }, { at: tK + 1.0, s: 1.45, x: rr.cx - 150, y: rr.cy + 40, dur: 0.7 }], t)
+        : track([{ s: 1.45, x: rr.cx - 150, y: rr.cy + 40 }, { at: tClick + 1.1, s: 1.3, x: 1500, y: 420 }, { at: tE + 0.2, s: 1.4, x: 1550, y: 560 }], t));
+      cursor($('cur-dash'), $('rip-dash'), [{ x: 1400, y: 950 }, { at: tK + 0.9, x: rr.cx - 250, y: rr.cy }, { at: tClick, x: rr.cx - 250, y: rr.cy, click: 1 },
+        ...(btn ? [{ at: tE + 0.2, x: R(btn).cx, y: R(btn).cy }] : [])], t);
+    },
+    skills(t, s) {
+      const d = docOf('skillFrame');
+      if (!d) return;
+      const card = byText(d, '[data-slot="card"]', 'Skills employers keep asking for');
+      if (!card) return;
+      scrollTo(d, Math.max(0, docY(d, card) - 120));
+      const r = R(card);
+      $('pen-skills').setAttribute('d', rough(r.x + r.w * 0.3, r.y + r.h * 0.55, r.w * 0.33, r.h * 0.5, 7));
+      Object.assign($('note-skills').style, { left: (r.x + r.w - 380) + 'px', top: (r.y - 30) + 'px' });
+      cam($('cam-skills'), track([{ s: 1, x: 960, y: 540 }, { at: kw('skills', 'shows') + 0.8, s: 1.25, x: r.cx, y: r.cy, dur: 1.1 }], t));
+    },
+    trust(t, s) { cam($('cam-trust'), track([{ s: 1, x: 960, y: 540 }, { at: s.end, s: 1.04, x: 900, y: 520, dur: s.end - s.start }], t)); },
+  };
+  // outro background drift, as in the CompanyLens video
+  const OL = ['ol-trial', 'ol-demo', 'ol-creator'].map($);
+  SCENES.creator = (t) => { $('o2ring').style.background = `conic-gradient(from ${t * 60}deg, #b49cff, #f7b233, #e8437f, #b49cff)`; };
+  window.DURATION = DURATION;
+</script>
+</body>
+</html>

@@ -1,0 +1,668 @@
+{
+ "_comment": "Projects from https://prateeksahni.pages.dev (the candidate's own portfolio), extracted from the live site on 2026-10-07. The candidate confirmed every project here is their own work. The answer engine may use these for free-text questions (best project, leadership, Python experience, etc.); re-extract if the site changes.",
+ "version": "24437aee3b61",
+ "projects": [
+  {
+   "id": "event-crm",
+   "title": "Multi-channel Event Sales CRM",
+   "tracks": [
+    "soft",
+    "sales"
+   ],
+   "years": "2026",
+   "repo": "https://github.com/hksahni0-ux/B2B_CRM",
+   "oneLiner": "An AI-assisted CRM that runs a sponsorship, exhibitor and speaker pipeline across email, WhatsApp and SMS.",
+   "metric": "Pipeline behind £30k+ in 6 months",
+   "problem": "Event sales were tracked across spreadsheets and inboxes, so follow-ups slipped and nobody had one view of a deal.",
+   "did": "Designed the architecture and database end-to-end: a Node.js/Express server on Postgres (Supabase) with a JSONB-backed dynamic table system, so new pages and columns need no migrations. Built a unified chat inbox over email, WhatsApp and SMS (Twilio), a Campaign Hub that drafts outreach copy with Claude, widget-based quick-create tools, and encrypted storage for per-user mail credentials. It replaced the earlier PHP system, adding role-based access for customers, staff and admins, webhook lead capture and an IMAP email pipeline.",
+   "outcome": "The whole sponsorship, stand and speaker pipeline runs in one place, and it supported £30k+ in sales and cost avoidance within six months.",
+   "context": "Live production tool for a UK B2B events business · solo build",
+   "skills": [
+    "Node.js",
+    "PostgreSQL",
+    "System Architecture",
+    "Database Design",
+    "Twilio / WhatsApp API",
+    "LLM Integration",
+    "Webhooks",
+    "Role-based Access",
+    "CRM Design",
+    "Requirements Gathering",
+    "Docker",
+    "Git"
+   ]
+  },
+  {
+   "id": "companylens",
+   "title": "CompanyLens UK",
+   "tracks": [
+    "soft",
+    "sales"
+   ],
+   "years": "2026",
+   "repo": "https://github.com/hksahni0-ux/companylens-uk-releases",
+   "oneLiner": "A white-label Windows & macOS desktop app for searching UK company data and running outreach campaigns.",
+   "metric": "Delivered to a paying client",
+   "problem": "A client's sales team needed to prospect UK companies by sector, status and location, then email them, without paying for a heavy lead-gen platform.",
+   "did": "Built an Electron + React app that reproduces the Companies House advanced search locally through the official public API: filterable results, full company profiles, officers, filing history, PSCs and charges. Added a built-in Email Hub with multi-step campaigns and reply tracking, OS-keychain encrypted API keys, per-client branding, and device licensing.",
+   "outcome": "Shipped as signed installers for both platforms, and the white-label design means it can be re-skinned and resold per client.",
+   "context": "Client project · requirements to delivery",
+   "skills": [
+    "Electron",
+    "React",
+    "REST API Integration",
+    "Email Automation",
+    "Product Design",
+    "Client Management",
+    "Licensing & Security",
+    "Google Cloud (GCP)",
+    "OAuth & Service Accounts",
+    "Git"
+   ]
+  },
+  {
+   "id": "voice-agent",
+   "title": "AI Voice Calling Agent",
+   "tracks": [
+    "soft",
+    "sales"
+   ],
+   "years": "2026",
+   "repo": "https://github.com/hksahni0-ux/callingagent",
+   "oneLiner": "An outbound caller that listens, understands and replies in a natural voice, holding a first sales conversation over a real phone line.",
+   "metric": "Hands-free first-touch calls",
+   "problem": "First-touch qualification calls were repetitive and ate hours of sales time each week.",
+   "did": "Built a Python agent that places real calls over SIP/VoIP, transcribes the other person in real time with faster-whisper, decides what to say with an LLM (Groq while testing, a local Ollama model in production) and answers in a natural voice with Piper or voice-cloned F5-TTS. A scheduler only dials within calling hours, and Google Sheets holds the contacts and the call log.",
+   "outcome": "Routine opening calls can run unattended, with every outcome written back for the team to follow up.",
+   "context": "Internal tool · solo build",
+   "skills": [
+    "Python",
+    "Speech-to-Text (Whisper)",
+    "Text-to-Speech (F5-TTS)",
+    "LLM Integration",
+    "Conversational AI",
+    "SIP / Telephony",
+    "Google Sheets API",
+    "Workflow Automation",
+    "Google Cloud (GCP)",
+    "OAuth & Service Accounts",
+    "Git"
+   ]
+  },
+  {
+   "id": "outreach-agent",
+   "title": "Research-led AI Outreach Agent",
+   "tracks": [
+    "soft",
+    "sales"
+   ],
+   "years": "2026",
+   "repo": "https://github.com/hksahni0-ux/AM_UK",
+   "oneLiner": "An agent that looks up each company's open roles, writes a tailored email with Claude and runs a polite three-step sequence across several inboxes.",
+   "metric": "Research, write, send, follow up: unattended",
+   "problem": "A job-search campaign across the UK and Ireland meant checking hundreds of careers pages and writing every email and follow-up by hand.",
+   "did": "Built a Python multi-agent pipeline. It reads target contacts from Google Sheets, detects each company's applicant-tracking system (Greenhouse, Lever, Workday and others) and pulls live roles through their APIs, has Claude pick the best-matching role and write a personalised email, then sends through three Gmail accounts within UK business hours, respecting daily limits and each country's bank holidays. One LLM call sorts every reply into a real answer, an out-of-office or a \"no longer here\" notice, and the sheet updates itself.",
+   "outcome": "Every contact gets a researched, relevant email and at most two follow-ups, with no manual tracking. Sequences close themselves when nobody replies.",
+   "context": "Solo build · runs on a schedule",
+   "skills": [
+    "Python",
+    "AI Agents",
+    "LLM Integration",
+    "Web Scraping & APIs",
+    "Gmail API",
+    "Google Sheets API",
+    "Email Automation",
+    "Workflow Automation",
+    "Google Apps Script",
+    "CI/CD (GitHub Actions)",
+    "Google Cloud (GCP)",
+    "OAuth & Service Accounts",
+    "Git"
+   ]
+  },
+  {
+   "id": "job-agent",
+   "title": "AI Job Application Agent",
+   "tracks": [
+    "soft"
+   ],
+   "years": "2026",
+   "repo": "https://github.com/hksahni0-ux/job-application-agent",
+   "oneLiner": "An agent that finds remote software roles, tailors my CV and cover letter to each one, fills in and submits the application, and logs everything in a Google Sheet.",
+   "metric": "Find, tailor, apply, track: unattended",
+   "problem": "Applying for remote roles meant rewriting the CV and answering the same form questions for every job, so most of a job search went on busywork instead of the roles themselves.",
+   "did": "Built a Python agent that runs on GitHub Actions. It discovers companies hiring remotely, reads their Greenhouse, Lever and Ashby job boards through public APIs, and screens each role with an LLM fit check and an ATS keyword gate. For each match it rewrites the CV in the job's own wording, using only skills backed by the projects on this site, writes a cover letter for that company, then fills in and submits the form in Chrome with Playwright. Screening questions are answered from a verified fact file and every answer is fact-checked. It reads emailed security codes through the Gmail API with a Google Cloud OAuth client, applies to several jobs in parallel with a GitHub Actions matrix, and paces applications to each region's working hours. A Google Apps Script schedules the runs and mirrors every application, with the CV and letter it used, into a Google Sheet and a web dashboard.",
+   "outcome": "Applications go out tailored and on schedule with no manual work, each one is tracked with the CV it used, and anything it can't answer truthfully comes back to me instead of being guessed.",
+   "context": "Personal project · solo build · screenshots use sample data · source private, demo on request",
+   "skills": [
+    "Python",
+    "AI Agents",
+    "LLM Integration",
+    "Browser Automation",
+    "Web Scraping & APIs",
+    "Gmail API",
+    "Google Sheets API",
+    "Google Apps Script",
+    "Workflow Automation",
+    "CI/CD (GitHub Actions)",
+    "Google Cloud (GCP)",
+    "OAuth & Service Accounts",
+    "Testing & Verification",
+    "Git"
+   ]
+  },
+  {
+   "id": "php-crm",
+   "title": "Staff & Customer Portal CRM",
+   "tracks": [
+    "soft"
+   ],
+   "years": "2026",
+   "oneLiner": "The first-generation CRM: dual login for staff and leads, webhook automation, and status-driven email sequences.",
+   "metric": "Replaced manual lead tracking",
+   "problem": "Leads from forms and registrations arrived in different places and had to be copied and chased by hand.",
+   "did": "Built a PHP/MySQL CRM with separate staff and customer portals, webhooks that capture form submissions automatically, duplicate detection, colour-coded lead status, automatic follow-up dates, and email sequences triggered by status changes.",
+   "outcome": "Leads were captured and followed up automatically, and the lessons shaped the architecture of the later Node.js CRM.",
+   "context": "Internal tool · solo build",
+   "skills": [
+    "PHP",
+    "MySQL",
+    "Webhooks",
+    "Email Automation",
+    "CRM Design"
+   ]
+  },
+  {
+   "id": "expoplanner",
+   "title": "Expo Planner",
+   "tracks": [
+    "soft"
+   ],
+   "years": "2026",
+   "repo": "https://github.com/hksahni0-ux/expoplanner",
+   "oneLiner": "A planning workspace for running several trade shows at once: shows, modules, shared sheets and activity tracking.",
+   "metric": "One workspace for every show",
+   "problem": "Each expo was planned in its own set of files, with no shared structure or audit trail.",
+   "did": "Built a Next.js (App Router) + TypeScript app with Prisma, authentication, protected routes, access requests, and a data model of shows, modules and sheets with per-user activity logs. Planning happens in a spreadsheet-style grid (Fortune-Sheet), with a built-in Claude assistant for planning help. Styled with Tailwind.",
+   "outcome": "Show planning became one repeatable template instead of a fresh set of spreadsheets each time.",
+   "context": "Internal tool · solo build",
+   "skills": [
+    "Next.js",
+    "TypeScript",
+    "Prisma",
+    "PostgreSQL",
+    "Authentication",
+    "LLM Integration",
+    "Tailwind CSS",
+    "Docker",
+    "Git"
+   ]
+  },
+  {
+   "id": "platformhub",
+   "title": "PlatformHub — Affiliate Content Platform",
+   "tracks": [
+    "soft"
+   ],
+   "years": "2026",
+   "oneLiner": "A multi-tenant platform that publishes comparison content and tracks affiliate clicks and commissions.",
+   "metric": "API + blog + dashboard monorepo",
+   "problem": "Running affiliate content at scale needs publishing, link tracking and commission reporting tied together.",
+   "did": "Architected a Turborepo monorepo: a NestJS + Prisma API (tenants, offers, affiliate links, click events, commissions, content), a static Next.js blog, an authenticated dashboard, and a redirect service for tracked links, all sharing one package of types.",
+   "outcome": "One codebase covers publishing, tracking and reporting, ready to host several sites as separate tenants.",
+   "context": "Personal venture",
+   "skills": [
+    "TypeScript",
+    "NestJS",
+    "Next.js",
+    "Prisma",
+    "Monorepo Architecture",
+    "Multi-tenancy"
+   ]
+  },
+  {
+   "id": "email-automation",
+   "title": "Sheet-driven Email Outreach Engine",
+   "tracks": [
+    "soft",
+    "sales"
+   ],
+   "years": "2026",
+   "oneLiner": "Personalised outreach sequences that read from Google Sheets, send, watch for replies and write status back.",
+   "metric": "Outreach on autopilot",
+   "problem": "Speaker and sponsor outreach meant hundreds of hand-written emails and manual reply checking.",
+   "did": "Built Node.js and Python automations that pull contacts from Google Sheets, send personalised multi-step sequences over SMTP/Gmail, poll IMAP for replies and bounces, and update the sheet. They run on a schedule.",
+   "outcome": "Outreach went from a daily manual task to a background job, which freed the team to spend its time on conversations instead of admin.",
+   "context": "Internal tooling",
+   "skills": [
+    "Node.js",
+    "Python",
+    "Google Sheets API",
+    "Email Automation",
+    "Workflow Automation",
+    "Process Improvement",
+    "Google Apps Script",
+    "CI/CD (GitHub Actions)",
+    "Google Cloud (GCP)",
+    "OAuth & Service Accounts",
+    "Git"
+   ]
+  },
+  {
+   "id": "data-toolkit",
+   "title": "Quality & Data Science Toolkit",
+   "tracks": [
+    "soft",
+    "eng"
+   ],
+   "years": "2025 – 2026",
+   "repo": "https://github.com/hksahni0-ux/dataanalysis",
+   "oneLiner": "Python and R notebooks for DOE, SPC, Gauge R&R, reliability and ML, with an AI-guided analysis flow.",
+   "metric": "Factory statistics, packaged",
+   "problem": "Quality-engineering analysis was rebuilt from scratch on every project.",
+   "did": "Built a Colab-ready Python notebook (pandas, statsmodels, scikit-learn) and an R notebook (FrF2, qcc, SixSigma, Shiny). You describe the problem, an LLM (Groq) recommends which analyses to run, and results land in an interactive dashboard. Covers EDA, ANOVA, DOE, capability, MSA, reliability, forecasting and sentiment analysis.",
+   "outcome": "A reusable kit that brings shop-floor statistics and modern ML into one guided flow.",
+   "context": "Personal project",
+   "skills": [
+    "Python",
+    "R",
+    "Design of Experiments (DOE)",
+    "Statistical Process Control (SPC)",
+    "Machine Learning",
+    "Time-series Forecasting",
+    "LLM Integration",
+    "Git"
+   ]
+  },
+  {
+   "id": "vm-sandbox",
+   "title": "Hardening a Node.js Script Sandbox",
+   "tracks": [
+    "soft"
+   ],
+   "years": "2026",
+   "repo": "https://github.com/hksahni0-ux/harden-node-vm-sandbox",
+   "oneLiner": "A verified fix for a sandbox-escape vulnerability in Node.js, published as an open-source Claude Code skill.",
+   "metric": "Open source · MIT licence",
+   "problem": "A production CRM let admins run their own scripts against its data. The Node.js vm sandbox it used could be escaped through the constructor chain, giving a script full access to the server, and the usual fix (isolated-vm) would not compile on the deployed Node version.",
+   "did": "Reproduced the escape first, then built a dependency-free hardened sandbox: a locked-down context, pinned constructors, a data round-trip that keeps values like dates intact, and an SSRF guard that stops scripts reaching internal or cloud-metadata addresses. Wrote tests that prove the naive pattern is exploitable and the hardened one is not, and documented the limits plainly.",
+   "outcome": "The fix shipped to production, and the reference code and write-up are public as a reusable skill for other developers and AI coding agents.",
+   "context": "Open source · solo build",
+   "skills": [
+    "Node.js",
+    "Application Security",
+    "Threat Modelling",
+    "Testing & Verification",
+    "Technical Writing",
+    "AI Coding Agents",
+    "CI/CD (GitHub Actions)",
+    "Git"
+   ]
+  },
+  {
+   "id": "portfolio-site",
+   "title": "This Website — Portfolio with an AI Assistant",
+   "tracks": [
+    "soft"
+   ],
+   "years": "2026",
+   "repo": "https://github.com/hksahni0-ux/prateeksahni-website",
+   "oneLiner": "The site you're on: a project-first portfolio with a live 3D hero, Eowyn, an AI assistant you can talk to out loud, plus games, a quiz and industry news.",
+   "metric": "100 for SEO, accessibility & best practices",
+   "problem": "A CV can't show how engineering, software and sales connect, and a template site wouldn't either.",
+   "did": "Built with React 19, Vite and Tailwind, with a three.js hero of objects drawn as neural networks, Motion and GSAP animation, and one content file that drives every section, stat and skill count. Pages are prerendered for speed and search, then hydrated. The assistant, Eowyn, runs on a Cloudflare Pages Function that streams answers from the site's own content through a five-model fallback chain across two providers (NVIDIA Nemotron first, then Meta, Alibaba, Mistral and Google models on Cloudflare Workers AI), so a model retirement or outage never takes her down. Visitors can hold a hands-free voice conversation with her, using the browser's own speech recognition and speech, so voice costs nothing to run: she listens, answers aloud in the most natural female voice the device has (Irish where available, at a calm, unhurried pace) and listens again, with listening tuned separately for Android, which can't listen continuously. Her avatar is a profile drawn as a network of shimmering points, with hair that drifts in a breeze. Around it: ten short games built on real ideas from the three areas, a timed quiz drawn from about 125 questions, an industry news panel fed by trade-publication RSS and cached at the edge, hidden easter eggs, a playable 404 page, and a giant walking figure of glowing points that strides across the screen now and then and flies Superman-style into one of the features, only at calm moments and never blocking a click. Abuse protection keeps the free AI allowance for real visitors: a Cloudflare Turnstile human check (invisible for most people) issues a signed pass, alongside daily limits per visitor and site-wide. Strict security headers, no cookies or local storage, and a plain-English privacy notice.",
+   "outcome": "Hosted free on Cloudflare, indexed by Google and Bing. Visitors can ask about any project instead of hunting through pages, and have reasons to stay: play, test themselves or catch up on their industry.",
+   "context": "Personal project · designed and built with Claude Code",
+   "skills": [
+    "React",
+    "three.js / WebGL",
+    "Serverless (Cloudflare)",
+    "LLM Integration",
+    "SEO",
+    "Web Security",
+    "Accessibility",
+    "AI Coding Agents",
+    "Git"
+   ]
+  },
+  {
+   "id": "scale-up",
+   "title": "Lab-to-Production Scale-Up & Validation",
+   "tracks": [
+    "eng"
+   ],
+   "years": "2024 – 2026",
+   "oneLiner": "Took new manufacturing processes from lab trials to high-volume production, validated to automotive standards.",
+   "metric": "Lab scale → high volume",
+   "problem": "Processes that worked at lab scale had to run reliably at production volume and pass customer approval.",
+   "did": "Led process development end-to-end: analysed critical process parameters, ran PPAP validation, and managed technical transfer to the manufacturing floor. Scouted new technologies at trade exhibitions to bring in technical partners.",
+   "outcome": "Novel processes reached high-volume production, with yield and quality decisions backed by data.",
+   "context": "Precision manufacturing · automotive & medical-device customers",
+   "skills": [
+    "Process Scale-Up",
+    "PPAP",
+    "Process Validation (IQ/OQ/PQ)",
+    "Statistical Process Control (SPC)",
+    "Technical Transfer",
+    "Technology Scouting"
+   ]
+  },
+  {
+   "id": "additive",
+   "title": "Additive Manufacturing Process Optimisation",
+   "tracks": [
+    "eng"
+   ],
+   "years": "2021 – 2023",
+   "oneLiner": "Research into faster, more accurate industrial 3D printing across SLA, SLS, SLM and FDM.",
+   "metric": "Sub-2µm Ra · 20% faster",
+   "problem": "3D-printed parts needed better surface finish and shorter production times before they could be used in demanding applications.",
+   "did": "Ran structured Design of Experiments across post-processing techniques, optimised build workflows across four printing technologies, and wrote the engineering SOPs and risk assessments that standardised the lab's R&D work.",
+   "outcome": "Surface roughness below 2 microns Ra and 20% shorter production time, following GMP and ISO 13485 practice.",
+   "context": "Industrial research centre · Ireland",
+   "skills": [
+    "Additive Manufacturing",
+    "Design of Experiments (DOE)",
+    "SOP Writing",
+    "Risk Assessment",
+    "Lean Six Sigma",
+    "ISO 13485 / GMP"
+   ]
+  },
+  {
+   "id": "valve-reverse-eng",
+   "title": "Reverse Engineering & Surface Finishing of Metal Components",
+   "tracks": [
+    "eng"
+   ],
+   "years": "2021 – 2022",
+   "oneLiner": "Scanned, inspected and rebuilt CAD for industrial metal parts, then optimised their surface finish.",
+   "metric": "Scan → CAD → polished part",
+   "problem": "Industrial clients needed accurate CAD of existing metal parts (a steel ball valve, a manifold) and a better surface finish on printed metal parts.",
+   "did": "Captured the parts with a structured-light 3D scanner, rebuilt CAD from the scans and checked dimensions in GOM Inspect. For the valve, ran a Design of Experiments on dry electropolishing and measured roughness with a digital optical microscope to ISO 4288.",
+   "outcome": "Accurate CAD and dimensional reports for both clients, and electropolishing settings backed by measured roughness data.",
+   "context": "Industrial research centre · Ireland",
+   "skills": [
+    "3D Scanning",
+    "Reverse Engineering",
+    "Dimensional Inspection",
+    "GOM Inspect",
+    "CAD",
+    "Electropolishing",
+    "Design of Experiments (DOE)",
+    "Surface Metrology"
+   ]
+  },
+  {
+   "id": "prosthetic-sockets",
+   "title": "3D-Printed Prosthetic Sockets: Feasibility & Testing",
+   "tracks": [
+    "eng"
+   ],
+   "years": "2021 – 2022",
+   "oneLiner": "Tested whether below-knee prosthetic sockets can be digitally manufactured by SLS 3D printing.",
+   "metric": "SLS · tensile & compression tested",
+   "problem": "A prosthetics provider wanted to know if digitally manufactured trans-tibial sockets could be a commercially viable alternative to traditional ones.",
+   "did": "Printed sockets in biocompatible nylon (PA 2200) on an industrial SLS machine, then ran tensile and compression tests on a universal testing machine as proof of concept.",
+   "outcome": "Test data on printed sockets to support the provider's commercial feasibility decision, in a state-funded innovation partnership.",
+   "context": "Industrial research centre · Ireland",
+   "skills": [
+    "Selective Laser Sintering (SLS)",
+    "Mechanical Testing",
+    "Medical Device Design",
+    "Feasibility Study",
+    "Additive Manufacturing"
+   ]
+  },
+  {
+   "id": "flow-poc",
+   "title": "Continuous-Flow Device Proof of Concept",
+   "tracks": [
+    "eng"
+   ],
+   "years": "2021 – 2022",
+   "oneLiner": "Metal 3D-printed design variants to de-risk a continuous-flow technology for a start-up being incubated.",
+   "metric": "Metal AM · flow & density tests",
+   "problem": "A new start-up being incubated within the research centre needed to prove a challenging continuous-flow design before scaling up.",
+   "did": "Manufactured several design variants by metal powder-bed 3D printing and ran experiments measuring flow and density to compare them.",
+   "outcome": "Experimental evidence on which designs performed, to de-risk the technology at proof-of-concept stage.",
+   "context": "Industrial research centre · Ireland",
+   "skills": [
+    "Metal Additive Manufacturing",
+    "Design for Additive Manufacturing",
+    "Proof of Concept",
+    "Flow Measurement",
+    "Experimental Testing"
+   ]
+  },
+  {
+   "id": "am-services",
+   "title": "Production 3D Printing for Medical & Industrial Clients",
+   "tracks": [
+    "eng"
+   ],
+   "years": "2021 – 2022",
+   "oneLiner": "Delivered printed parts, from prototypes to ready-to-use surgical tools, across metal and polymer printers.",
+   "metric": "4 printing technologies",
+   "problem": "Medical-device and industrial clients needed parts and prototypes made, finished and delivered to production quality.",
+   "did": "Built a surgical gripper for shoulder surgery in metal, then finished and assembled it into a ready-to-use product with the subject-matter expert. Prototyped small-bore tube aligners and reviewed designs with the client, nested production batches of traffic-display parts in Netfabb for SLS, and printed parts on FDM and SLA machines.",
+   "outcome": "Late-stage and production parts delivered to medical-device quality (ISO 13485 practice), from one-off prototypes to batch runs.",
+   "context": "Industrial research centre · Ireland",
+   "skills": [
+    "Additive Manufacturing",
+    "Metal Additive Manufacturing",
+    "Selective Laser Sintering (SLS)",
+    "Build Preparation (Netfabb)",
+    "Post-processing & Finishing",
+    "Assembly",
+    "Medical Device Design",
+    "ISO 13485 / GMP"
+   ]
+  },
+  {
+   "id": "am-lab",
+   "title": "AM Lab Maintenance, Health & Safety and 5S",
+   "tracks": [
+    "eng"
+   ],
+   "years": "2021 – 2022",
+   "oneLiner": "Set up planned maintenance across the lab's 3D printers, upheld health and safety to ISO 45001, and helped organise the area with 5S.",
+   "metric": "Maintenance across all AM machines",
+   "problem": "The additive manufacturing lab needed its machines reliably maintained and calibrated, safe working practices upheld, and the area organised.",
+   "did": "Implemented a planned maintenance programme across the additive machines, including calibration with the manufacturers' support. Followed and championed the lab's health and safety protocols in line with ISO 45001. Prepared and worked through a 5S burn-down list with the team, ran 5S audits of the area, and sourced the tools the lab needed within budget.",
+   "outcome": "A maintenance routine in place across the AM machines, and a safer, more organised, audited lab space.",
+   "context": "Industrial research centre · Ireland",
+   "skills": [
+    "Preventive Maintenance",
+    "Calibration",
+    "Health & Safety (ISO 45001)",
+    "5S",
+    "Lean Manufacturing",
+    "Procurement"
+   ]
+  },
+  {
+   "id": "snap-fit",
+   "title": "Parametric FEA of Snap-Fit Arrays for Medical Devices",
+   "tracks": [
+    "eng"
+   ],
+   "years": "2019 – 2020",
+   "oneLiner": "Finite-element study of how insertion and retention forces scale with the number of snap-fits in a circular array.",
+   "metric": "MEng thesis · First Class",
+   "problem": "Biomedical housings use rings of snap-fits, but there was no clear relationship between how many snap-fits you use and the forces involved.",
+   "did": "Ran non-linear static analyses in ANSYS on 2D insertion and retention models, validated them against theoretical calculations, then extended them to 3D circular arrays to derive the force-vs-count relationship.",
+   "outcome": "A validated parametric model designers can use to size snap-fit arrays.",
+   "context": "Dublin City University · MEng",
+   "skills": [
+    "ANSYS",
+    "Finite Element Analysis",
+    "Non-linear Simulation",
+    "Medical Device Design"
+   ]
+  },
+  {
+   "id": "factory-sim",
+   "title": "Discrete-Event Simulation of a Manufacturing System",
+   "tracks": [
+    "eng"
+   ],
+   "years": "2019",
+   "oneLiner": "Modelled a job shop feeding assembly lines to find where throughput was really being lost.",
+   "metric": "+158% throughput",
+   "problem": "Management wanted more throughput without letting inventory and cycle time balloon.",
+   "did": "Built the model in ExtendSim 9, used the Welch method for warm-up, replication/deletion for run counts and the 40-20-40 rule, then tested scenarios while tracking WIP in queue and throughput.",
+   "outcome": "Maximising job-shop internal storage while keeping assembly-line inventory minimal raised throughput by 158%. It also showed the assembly lines were outpacing the job shop.",
+   "context": "Dublin City University · MEng",
+   "skills": [
+    "Discrete-Event Simulation",
+    "ExtendSim",
+    "Bottleneck Analysis",
+    "Lean Manufacturing"
+   ]
+  },
+  {
+   "id": "bladeless-fan",
+   "title": "Bladeless Fan Design Optimisation",
+   "tracks": [
+    "eng"
+   ],
+   "years": "2016 – 2017",
+   "oneLiner": "Tuned the geometry of a bladeless fan to multiply airflow while keeping it laminar.",
+   "metric": "BTech final-year project",
+   "problem": "Increase velocity multiplication without tipping the flow into turbulence.",
+   "did": "Varied nozzle width, Coandă-surface angle and tail length, applying Bernoulli's principle, the Venturi effect and the Coandă effect to maximise entrained air.",
+   "outcome": "Identified the best profile and showed that a low-rated impeller removes turbulent flow.",
+   "context": "Delhi Technological University",
+   "skills": [
+    "Fluid Dynamics",
+    "CAD",
+    "Design Optimisation",
+    "Experimental Testing"
+   ]
+  },
+  {
+   "id": "thermoelectric",
+   "title": "Thermoelectric Water Cooler",
+   "tracks": [
+    "eng"
+   ],
+   "years": "2016",
+   "oneLiner": "Built and tested a refrigerant-free cooler using Peltier modules.",
+   "metric": "Zero-CFC cooling",
+   "problem": "Conventional coolers rely on refrigerants that damage the ozone layer.",
+   "did": "Fabricated a cooler around thermoelectric (Peltier) modules and analysed its heating/cooling performance and its precise temperature control by reversing polarity.",
+   "outcome": "A compact, quiet, solid-state prototype with no refrigerants.",
+   "context": "Delhi Technological University",
+   "skills": [
+    "Fabrication",
+    "Thermodynamics",
+    "Prototyping",
+    "Experimental Testing"
+   ]
+  },
+  {
+   "id": "plant-shift",
+   "title": "Plant Relocation & Supply-Chain Study",
+   "tracks": [
+    "eng"
+   ],
+   "years": "2015 – 2016",
+   "oneLiner": "Studied a tier-1 automotive supplier's plant move, from incoming parts to dispatch.",
+   "metric": "Industrial internship",
+   "problem": "Moving a live plant without interrupting supply to a major car maker.",
+   "did": "Mapped incoming child-part receipt, production lines and their bottlenecks, and finished-goods dispatch, then compared the planned relocation schedule against what actually happened.",
+   "outcome": "An early, hands-on lesson in supply chains, bottlenecks and change management on a real shop floor.",
+   "context": "Automotive manufacturing internship",
+   "skills": [
+    "Supply Chain Management",
+    "Bottleneck Analysis",
+    "Change Management"
+   ]
+  },
+  {
+   "id": "trike",
+   "title": "Hybrid Recumbent Trike Chassis",
+   "tracks": [
+    "eng"
+   ],
+   "years": "2015",
+   "oneLiner": "Designed and simulated the chassis of a human-powered trike with an electric assist drive.",
+   "metric": "ASME HPVC context",
+   "problem": "A green, affordable alternative to fuelled vehicles that is safe and easy to maintain.",
+   "did": "Designed and simulated an ergonomic chassis, choosing components for availability and reliability, alongside a compounded electric drive.",
+   "outcome": "An efficient, low-cost hybrid trike design built around sustainability.",
+   "context": "Delhi Technological University",
+   "skills": [
+    "Chassis Design",
+    "CAD",
+    "Structural Simulation",
+    "Design for Maintenance"
+   ]
+  },
+  {
+   "id": "event-sales",
+   "title": "Event Sponsorship & Exhibitor Sales",
+   "tracks": [
+    "sales"
+   ],
+   "years": "2026",
+   "oneLiner": "Sold sponsorship, exhibitor stands and speaker packages for UK B2B expos, and re-engineered how the team sells.",
+   "metric": "£30k+ in 6 months",
+   "problem": "A small team needed predictable revenue from events without adding headcount.",
+   "did": "Ran the full sales cycle for sponsors, exhibitors and speakers. Gathered stakeholder requirements to redesign the sales SOPs and backed the team with the CRM, outreach and calling tools above.",
+   "outcome": "£30k+ generated in six months through sales and cost avoidance, 25% higher engagement and 30% better process efficiency.",
+   "context": "UK B2B events",
+   "skills": [
+    "B2B Sales",
+    "Business Development",
+    "Stakeholder Engagement",
+    "SOP Design",
+    "Sales Automation",
+    "Negotiation"
+   ]
+  },
+  {
+   "id": "technical-sales",
+   "title": "Technical Sales for Manufacturing Services",
+   "tracks": [
+    "sales",
+    "eng"
+   ],
+   "years": "2024 – 2026",
+   "oneLiner": "Engineering-led selling to automotive and medical-device buyers, from exhibition floor to signed order.",
+   "metric": "$300k closed · target beaten",
+   "problem": "Technical buyers need someone who can talk tolerances and validation, not just price.",
+   "did": "Generated high-value leads at automotive and medical-device exhibitions, ran projects from enquiry through PPAP to closure, and tracked account activity to steer data-informed decisions.",
+   "outcome": "Beat the annual target, closing $300k across FY24–26, and secured strategic technical partnerships.",
+   "context": "Precision manufacturing",
+   "skills": [
+    "B2B Sales",
+    "Technical Sales",
+    "Trade Exhibitions",
+    "Strategic Partnerships",
+    "Negotiation",
+    "Account Management"
+   ]
+  },
+  {
+   "id": "german-support",
+   "title": "German-language Customer Support",
+   "tracks": [
+    "sales"
+   ],
+   "years": "2018 – 2019",
+   "oneLiner": "Frontline support for German-speaking customers of a global brand.",
+   "metric": "Beat volume, speed & CSAT targets",
+   "problem": "Customers needed quick, accurate help in their own language.",
+   "did": "Handled German-language service channels and documented every interaction and request in CRM systems.",
+   "outcome": "Consistently beat volume, response-time and satisfaction targets, which was my first lesson in customer success.",
+   "context": "Global customer-experience provider · Goethe-Zertifikat B1",
+   "skills": [
+    "German (B1)",
+    "Customer Success",
+    "CRM Systems"
+   ]
+  }
+ ]
+}

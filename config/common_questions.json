@@ -1,0 +1,146 @@
+{
+  "_comment": "Starter questionnaire: screening questions most application forms ask, phrased for any country. The dashboard shows them under 'Common questions'; answers go to config/my_answers.json (job_id null) like every other saved answer, and the bot hands them to the AI as facts. 'type' and 'options' only shape the dashboard's input. The Address section fills address fields on forms that require them (jobbot/answers.py).",
+  "questions": [
+    {
+      "section": "Experience",
+      "question": "How many years of total professional experience do you have?",
+      "type": "text"
+    },
+    {
+      "section": "Experience",
+      "question": "How many years of experience do you have in the field you are applying for?",
+      "type": "text"
+    },
+    {
+      "section": "Experience",
+      "question": "Please explain any gaps in your employment history. If none, say N/A.",
+      "type": "textarea"
+    },
+    {
+      "section": "Experience",
+      "question": "Why are you looking for a new role / why did you leave your last role?",
+      "type": "textarea"
+    },
+    {
+      "section": "Experience",
+      "question": "What is your highest level of education, and in what subject?",
+      "type": "text"
+    },
+    {
+      "section": "Work authorization",
+      "question": "Which country do you live in, and which city?",
+      "type": "text"
+    },
+    {
+      "section": "Work authorization",
+      "question": "Which countries are you legally authorized to work in without sponsorship?",
+      "type": "text"
+    },
+    {
+      "section": "Work authorization",
+      "question": "Will you now or in the future require visa sponsorship to work in the job's location?",
+      "type": "textarea"
+    },
+    {
+      "section": "Work authorization",
+      "question": "Are you willing to relocate? If so, where?",
+      "type": "text"
+    },
+    {
+      "section": "Work authorization",
+      "question": "Are you open to working as a contractor or through an Employer of Record?",
+      "type": "select",
+      "options": [
+        "Yes",
+        "No"
+      ]
+    },
+    {
+      "section": "Availability",
+      "question": "What is your notice period / earliest start date?",
+      "type": "text"
+    },
+    {
+      "section": "Availability",
+      "question": "Which time zone are you in, and which working hours can you overlap with?",
+      "type": "text"
+    },
+    {
+      "section": "Availability",
+      "question": "How many hours per week are you available to work?",
+      "type": "text"
+    },
+    {
+      "section": "Pay",
+      "question": "What is your current or most recent annual compensation?",
+      "type": "text"
+    },
+    {
+      "section": "Pay",
+      "question": "What are your salary expectations?",
+      "type": "textarea"
+    },
+    {
+      "section": "Other",
+      "question": "Which languages do you speak, and at what level?",
+      "type": "text"
+    },
+    {
+      "section": "Other",
+      "question": "Are you willing to undergo background and reference checks?",
+      "type": "select",
+      "options": [
+        "Yes",
+        "No"
+      ]
+    },
+    {
+      "section": "Other",
+      "question": "Are you subject to a non-compete or any other employment restriction?",
+      "type": "select",
+      "options": [
+        "No",
+        "Yes"
+      ]
+    },
+    {
+      "section": "Other",
+      "question": "Do you have any criminal convictions that you are required to disclose?",
+      "type": "select",
+      "options": [
+        "No",
+        "Yes"
+      ]
+    },
+    {
+      "section": "Address",
+      "key": "address_street1",
+      "question": "Street address (line 1)",
+      "type": "text"
+    },
+    {
+      "section": "Address",
+      "key": "address_street2",
+      "question": "Street address (line 2: apartment, suite, etc.)",
+      "type": "text"
+    },
+    {
+      "section": "Address",
+      "key": "address_city",
+      "question": "City / town",
+      "type": "text"
+    },
+    {
+      "section": "Address",
+      "key": "address_state",
+      "question": "State / province / region",
+      "type": "text"
+    },
+    {
+      "section": "Address",
+      "key": "address_zip",
+      "question": "ZIP / postal code",
+      "type": "text"
+    }
+  ]
+}

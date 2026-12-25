@@ -1,0 +1,64 @@
+{
+  "_comment": "Model chain for the job bot (nvidia_model is only a fallback when chain is missing). Models are tried in order; one that errors, times out or returns unusable output falls through to the next, and a model that fails 3 times is skipped for the rest of the run. Providers are OpenAI-compatible endpoints; a provider whose key in config/api_keys.json is empty is skipped. Benchmarked 2026-10-06 on this account: nemotron-3-super ~5s, ultra often 503s, gpt-oss-20b ~2-7s, muse-glimmer ~14s; glm-5.3 / gemma-4 / kimi-k3 / deepseek-v4.1 were listed but timing out (overloaded free tier) -- kept at the end in case they recover. Qwen isn't in this account's NVIDIA catalog: Groq (groq_api_key) serves Qwen and gpt-oss-120b on a second provider; Groq retired qwen3-32b, so the chain uses qwen/qwen3.8-27b (checked 2026-10-06). request_token_limit (Groq free tier: 8000 = prompt + max_tokens) caps max_tokens to fit; min_max_tokens raises it for nemotron-super, whose reasoning used up 4000.",
+  "nvidia_model": "nvidia/nemotron-3-super-120b-a12b",
+  "providers": {
+    "nvidia": {
+      "base_url": "https://integrate.api.nvidia.com/v1",
+      "key": "nvidia_api_key"
+    },
+    "groq": {
+      "base_url": "https://api.groq.com/openai/v1",
+      "key": "groq_api_key"
+    },
+    "openrouter": {
+      "base_url": "https://openrouter.ai/api/v1",
+      "key": "openrouter_api_key"
+    }
+  },
+  "chain": [
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "timeout": 90,
+      "min_max_tokens": 8000
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-super-120b-a12b",
+      "timeout": 90,
+      "min_max_tokens": 8000
+    },
+    {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "timeout": 60,
+      "request_token_limit": 8000
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "timeout": 60,
+      "request_token_limit": 8000
+    },
+    {
+      "provider": "nvidia",
+      "model": "openai/gpt-oss-20b",
+      "timeout": 60
+    },
+    {
+      "provider": "nvidia",
+      "model": "meta/muse-glimmer-30b",
+      "timeout": 90
+    },
+    {
+      "provider": "nvidia",
+      "model": "z-ai/glm-5.3",
+      "timeout": 60
+    },
+    {
+      "provider": "nvidia",
+      "model": "google/gemma-4-31b-it",
+      "timeout": 60
+    }
+  ]
+}

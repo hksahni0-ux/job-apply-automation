@@ -1,0 +1,11 @@
+{
+  "_comment": "Structure example for importing a customer's CV (jobbot/cv_import.py): only the shape is used, never these values.",
+  "headline": "Data Analyst | SQL, Python, Power BI",
+  "summary": "Two or three sentences from the CV's own profile/summary section.",
+  "skill_groups": [{"name": "Analytics", "items": ["SQL", "Python", "Power BI"]}],
+  "work_experience": [{"title": "Data Analyst", "company": "Example Ltd", "location": "London, UK", "start": "2022-03", "end": "present",
+                       "highlights": ["A bullet copied from the CV.", "Another bullet copied from the CV."]}],
+  "education": [{"degree": "BSc Economics", "grade": "2:1", "institution": "Example University", "location": "Leeds, UK", "start": "2018-09", "end": "2021-06"}],
+  "portfolio": "",
+  "languages_spoken": ["English"]
+}

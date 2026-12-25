@@ -1,0 +1,19 @@
+{
+  "name": "jobbot-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "npm run build && wrangler deploy && npm run deploy:pages",
+    "tail": "wrangler tail",
+    "build": "npm --prefix app run build",
+    "build:pages": "npm run build && rm -rf .pages-dist && cp -R dist .pages-dist && cp pages/_worker.js .pages-dist/_worker.js",
+    "deploy:pages": "npm run build:pages && cd pages && wrangler pages deploy --branch main --commit-dirty=true"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.132.0"
+  }
+}
